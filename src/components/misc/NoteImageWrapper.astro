@@ -23,9 +23,11 @@ const isPublic = src.startsWith("/");
 
 let asset: string | { src: string } | Record<string, unknown> | undefined;
 if (isLocal) {
-	const files = import.meta.glob("../../**", {
-		import: "default",
-	});
+	// Only image files: a bare "../../**" glob pulls every module under src/ into the page bundle.
+	const files = import.meta.glob(
+		"../../**/*.{png,jpg,jpeg,avif,webp,svg,gif,PNG,JPG,JPEG}",
+		{ import: "default" },
+	);
 	// Avoid string escaping issues by using a simpler path normalizer for Astro components
 	let normalizedPath = path.join("../../", basePath, src);
 	while (normalizedPath.indexOf("\\") !== -1) {

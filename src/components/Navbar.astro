@@ -303,28 +303,3 @@ if (window?.swup?.hooks) {
   window.swup.hooks.on('visit:start', () => { closeAllDropdowns(); });
 }
 </script>
-
-{import.meta.env.PROD && <script is:inline define:vars={{scriptUrl: url('/pagefind/pagefind.js')}}>
-async function loadPagefind() {
-  try {
-    const response = await fetch(scriptUrl, { method: 'HEAD' });
-    if (!response.ok) throw new Error(`Pagefind script not found: ${response.status}`);
-    const pagefind = await import(scriptUrl);
-    await pagefind.options({ excerptLength: 20 });
-    window.pagefind = pagefind;
-    document.dispatchEvent(new CustomEvent('pagefindready'));
-  } catch (error) {
-    console.error('Failed to load Pagefind:', error);
-    window.pagefind = {
-      search: () => Promise.resolve({ results: [] }),
-      options: () => Promise.resolve(),
-    };
-    document.dispatchEvent(new CustomEvent('pagefindloaderror'));
-  }
-}
-if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', loadPagefind);
-} else {
-  loadPagefind();
-}
-</script>}

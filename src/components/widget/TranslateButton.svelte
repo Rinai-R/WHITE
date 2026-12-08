@@ -1,5 +1,5 @@
 <script lang="ts">
-import Icon from "@iconify/svelte";
+import Icon from "@components/misc/Icon.svelte";
 import { onDestroy, onMount } from "svelte";
 import {
 	getCurrentLanguage,

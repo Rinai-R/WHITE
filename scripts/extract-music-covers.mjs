@@ -10,6 +10,9 @@ import * as mm from "music-metadata";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const COVER_SIZE = 256;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -42,10 +45,13 @@ for (let i = 0; i < mp3Files.length; i++) {
 	let title = baseName;
 	let artist = "未知艺术家";
 	let coverPath = "/assets/music/cover/default.webp";
+	// The player shows this before any audio is fetched (it uses preload="none").
+	let duration = 0;
 
 	try {
-		const meta = await mm.parseFile(filePath);
+		const meta = await mm.parseFile(filePath, { duration: true });
 		const tags = meta.common;
+		duration = Math.floor(meta.format.duration ?? 0);
 
 		if (tags.title) title = tags.title;
 		if (tags.artist) artist = tags.artist;
@@ -56,7 +62,10 @@ for (let i = 0; i < mp3Files.length; i++) {
 			const ext = pic.format.includes("png") ? "png" : "jpg";
 			const coverFile = `${baseName}.${ext}`;
 			const coverFullPath = path.join(coverDir, coverFile);
-			fs.writeFileSync(coverFullPath, pic.data);
+			// The player shows covers at 4rem; 256px covers 4x displays without shipping the full-size art.
+			await sharp(pic.data)
+				.resize(COVER_SIZE, COVER_SIZE, { fit: "cover" })
+				.toFile(coverFullPath);
 			coverPath = `/assets/music/cover/${coverFile}`;
 			console.log(`  ✓ 提取封面 → ${coverFile}`);
 		} else {
@@ -72,7 +81,7 @@ for (let i = 0; i < mp3Files.length; i++) {
 		artist,
 		cover: coverPath,
 		url: `/assets/music/mp3/${file}`,
-		duration: 0,
+		duration,
 	});
 }
 

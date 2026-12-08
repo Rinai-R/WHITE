@@ -15,6 +15,7 @@ import remarkDirective from "remark-directive"; /* Handle directives */
 import remarkGithubAdmonitionsToDirectives from "remark-github-admonitions-to-directives";
 import remarkMath from "remark-math";
 import remarkSectionize from "remark-sectionize";
+import Icons from "unplugin-icons/vite";
 import { expressiveCodeConfig } from "./src/config.ts";
 import { pluginCustomCopyButton } from "./src/plugins/expressive-code/custom-copy-button.js";
 import { pluginLanguageBadge } from "./src/plugins/expressive-code/language-badge.ts";
@@ -27,7 +28,6 @@ import { remarkReadingTime } from "./src/plugins/remark-reading-time.mjs";
 // https://astro.build/config
 export default defineConfig({
 	site: "https://blog.g-rinai.cn/",
-	//	base: "/WHITE",
 	trailingSlash: "always",
 	integrations: [
 		tailwind({
@@ -50,7 +50,6 @@ export default defineConfig({
 		}),
 		icon({
 			include: {
-				"preprocess: vitePreprocess(),": ["*"],
 				"fa6-brands": ["*"],
 				"fa6-regular": ["*"],
 				"fa6-solid": ["*"],
@@ -103,7 +102,7 @@ export default defineConfig({
 		}),
 		svelte(),
 		sitemap(),
-	].filter(Boolean),
+	],
 	markdown: {
 		remarkPlugins: [
 			remarkMath,
@@ -156,19 +155,6 @@ export default defineConfig({
 		],
 	},
 	vite: {
-		build: {
-			rollupOptions: {
-				onwarn(warning, warn) {
-					// temporarily suppress this warning
-					if (
-						warning.message.includes("is dynamically imported by") &&
-						warning.message.includes("but also statically imported by")
-					) {
-						return;
-					}
-					warn(warning);
-				},
-			},
-		},
+		plugins: [Icons({ compiler: "svelte", scale: 1 })],
 	},
 });

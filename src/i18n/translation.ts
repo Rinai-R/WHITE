@@ -61,13 +61,11 @@ if (typeof window !== "undefined") {
 	}
 }
 
-export function getTranslation(lang: string): Translation {
+function getTranslation(lang: string): Translation {
 	return map[lang.toLowerCase()] || defaultTranslation;
 }
 
-export function applyTranslationsToDom(
-	scope?: Document | Element | null,
-): void {
+function applyTranslationsToDom(scope?: Document | Element | null): void {
 	if (typeof window === "undefined" || typeof document === "undefined") {
 		return;
 	}
