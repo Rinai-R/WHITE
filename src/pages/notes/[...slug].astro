@@ -1,12 +1,11 @@
 ---
-import Markdown from "@components/misc/Markdown.astro";
+import NoteList from "@components/NoteList.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
-import MainGridLayout from "@layouts/MainGridLayout.astro";
+import Layout from "@layouts/Layout.astro";
 import { getSortedNotes } from "@utils/content-utils";
 import { formatDateToYYYYMMDD } from "@utils/date-utils";
-import { getNoteUrlBySlug } from "@utils/url-utils";
-import { Icon } from "astro-icon/components";
+import { getNoteUrlBySlug, url } from "@utils/url-utils";
 import { profileConfig, siteConfig } from "@/config";
 
 export async function getStaticPaths() {
@@ -18,25 +17,21 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const displayTitle = entry.data.title?.trim() || i18n(I18nKey.untitled);
-
-const { Content, headings, remarkPluginFrontmatter } = await entry.render();
-
-const description =
-	(remarkPluginFrontmatter?.excerpt?.trim?.() ?? "") || displayTitle;
+const { remarkPluginFrontmatter } = await entry.render();
+const published = formatDateToYYYYMMDD(entry.data.published);
+const displayTitle = entry.data.title?.trim() || published;
+const description = remarkPluginFrontmatter?.excerpt?.trim?.() || displayTitle;
 
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@type": "NoteDigitalDocument",
 	headline: displayTitle,
 	description,
-	dateCreated: formatDateToYYYYMMDD(entry.data.published),
+	dateCreated: published,
 	dateModified: formatDateToYYYYMMDD(
 		entry.data.updated ?? entry.data.published,
 	),
-	inLanguage: entry.data.lang
-		? entry.data.lang.replace("_", "-")
-		: siteConfig.lang.replace("_", "-"),
+	inLanguage: (entry.data.lang || siteConfig.lang).replace("_", "-"),
 	author: {
 		"@type": "Person",
 		name: profileConfig.name,
@@ -45,82 +40,43 @@ const jsonLd = {
 };
 ---
 
-<MainGridLayout
-        title={displayTitle}
-        description={description}
-        lang={entry.data.lang}
-        setOGTypeArticle={true}
-        headings={headings}
->
-    <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
-    <div class="flex w-full rounded-[var(--radius-large)] overflow-hidden relative mb-4">
-        <div class="card-base z-10 px-6 md:px-8 pt-6 pb-6 relative w-full">
-            <div class="flex flex-col gap-3 mb-6 onload-animation">
-                <div
-                        data-pagefind-body data-pagefind-weight="8" data-pagefind-meta="title"
-                        class="transition text-[1.625rem] md:text-[1.875rem] font-semibold text-black/90 dark:text-white/90"
-                >
-                    {displayTitle}
-                </div>
-                {entry.data.pinned && (
-                    <span class="note-pin-badge onload-animation inline-flex w-fit items-center gap-1.5 px-3 py-1.5 rounded-full bg-[color-mix(in_srgb,var(--primary)_15%,transparent)] dark:bg-[color-mix(in_srgb,var(--primary)_20%,transparent)] text-xs md:text-sm text-[var(--primary)] dark:text-[color-mix(in_srgb,var(--primary)_90%,white_10%)] font-bold tracking-wider uppercase">
-                        <Icon name="material-symbols:push-pin" class="text-sm md:text-base" />
-                        <span>{i18n(I18nKey.pinned)}</span>
-                    </span>
-                )}
-                <div class="flex flex-wrap items-center gap-3 text-sm text-black/45 dark:text-white/45">
-                    <div class="flex items-center gap-2">
-                        <Icon name="material-symbols:calendar-today-outline-rounded" class="text-lg"></Icon>
-                        <span>{formatDateToYYYYMMDD(entry.data.published)}</span>
-                    </div>
-                    {entry.data.updated && entry.data.updated.getTime() !== entry.data.published.getTime() && (
-                        <div class="flex items-center gap-2">
-                            <Icon name="material-symbols:edit-outline" class="text-lg"></Icon>
-                            <span>{formatDateToYYYYMMDD(entry.data.updated)}</span>
-                        </div>
-                    )}
-                </div>
-                {description && description !== displayTitle && (
-                    <div class="text-sm text-65 md:text-base" data-pagefind-meta="description">
-                        {description}
-                    </div>
-                )}
-            </div>
-            <Markdown class="markdown-content onload-animation">
-                <Content />
-            </Markdown>
-        </div>
-    </div>
+<Layout title={displayTitle} description={description} lang={entry.data.lang} setOGTypeArticle={true}>
+	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+	<div class="page">
+		<p class="eyebrow note-back"><a class="ui-link" href={url("/notes/")}>← {i18n(I18nKey.notes)}</a></p>
+		<span data-pagefind-meta="title" hidden>{displayTitle}</span>
+		<NoteList notes={[entry]} />
 
-    <div class="flex flex-col md:flex-row justify-between mb-4 gap-4 overflow-hidden w-full">
-        <a
-                href={entry.data.nextSlug ? getNoteUrlBySlug(entry.data.nextSlug) : "#"}
-                class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.nextSlug}]}
-        >
-            {entry.data.nextSlug && <div class="btn-card rounded-2xl w-full h-[3.5rem] max-w-full px-4 flex items-center !justify-start gap-4">
-                <Icon name="material-symbols:chevron-left-rounded" class="text-[2rem] text-[var(--primary)]" />
-                <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.nextTitle || i18n(I18nKey.untitled)}
-                </div>
-            </div>}
-        </a>
-
-        <a
-                href={entry.data.prevSlug ? getNoteUrlBySlug(entry.data.prevSlug) : "#"}
-                class:list={["w-full font-bold overflow-hidden active:scale-95", {"pointer-events-none": !entry.data.prevSlug}]}
-        >
-            {entry.data.prevSlug && <div class="btn-card rounded-2xl w-full h-[3.5rem] max-w-full px-4 flex items-center !justify-end gap-4">
-                <div class="overflow-hidden transition overflow-ellipsis whitespace-nowrap max-w-[calc(100%_-_3rem)] text-black/75 dark:text-white/75">
-                    {entry.data.prevTitle || i18n(I18nKey.untitled)}
-                </div>
-                <Icon name="material-symbols:chevron-right-rounded" class="text-[2rem] text-[var(--primary)]" />
-            </div>}
-        </a>
-    </div>
-</MainGridLayout>
+		{(entry.data.nextSlug || entry.data.prevSlug) && (
+			<nav class="note-nav" aria-label="相邻日记">
+				{entry.data.nextSlug ? (
+					<a class="ui-link" href={getNoteUrlBySlug(entry.data.nextSlug)} rel="next">← {entry.data.nextTitle || "较新"}</a>
+				) : <span></span>}
+				{entry.data.prevSlug ? (
+					<a class="ui-link" href={getNoteUrlBySlug(entry.data.prevSlug)} rel="prev">{entry.data.prevTitle || "较早"} →</a>
+				) : <span></span>}
+			</nav>
+		)}
+	</div>
+</Layout>
 
 <style>
-.note-pin-badge {
-    /* Styles are handled by Tailwind classes in the component */
-}
+	.note-back {
+		margin-bottom: 1.5rem;
+	}
+
+	.note-nav {
+		display: flex;
+		justify-content: space-between;
+		gap: 1rem;
+		margin-top: 2.5rem;
+		padding-top: 1.25rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.9375rem;
+	}
+
+	.note-nav a {
+		min-width: 0;
+		overflow-wrap: anywhere;
+	}
 </style>

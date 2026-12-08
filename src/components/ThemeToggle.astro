@@ -1,0 +1,53 @@
+---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
+import { Icon } from "astro-icon/components";
+---
+
+<button class="icon-btn theme-toggle" id="theme-toggle" type="button"
+	aria-label={i18n(I18nKey.systemMode)}
+	data-label-light={i18n(I18nKey.lightMode)}
+	data-label-dark={i18n(I18nKey.darkMode)}
+	data-label-system={i18n(I18nKey.systemMode)}>
+	<Icon name="material-symbols:light-mode-outline-rounded" class="theme-toggle__icon" data-for="light" />
+	<Icon name="material-symbols:dark-mode-outline-rounded" class="theme-toggle__icon" data-for="dark" />
+	<Icon name="material-symbols:brightness-auto-outline-rounded" class="theme-toggle__icon" data-for="system" />
+</button>
+
+<style>
+	/* Only the icon for the stored mode is visible; the mode is set on <html> before paint. */
+	.theme-toggle :global(.theme-toggle__icon) {
+		display: none;
+	}
+
+	:global(html[data-theme-mode="light"]) .theme-toggle :global([data-for="light"]),
+	:global(html[data-theme-mode="dark"]) .theme-toggle :global([data-for="dark"]),
+	:global(html[data-theme-mode="system"]) .theme-toggle :global([data-for="system"]) {
+		display: block;
+	}
+</style>
+
+<script>
+import type { LIGHT_DARK_MODE } from "@/types/config";
+import { applyThemeToDocument, getStoredTheme, setTheme, THEME_SEQUENCE } from "../utils/setting-utils";
+
+const button = document.getElementById("theme-toggle") as HTMLButtonElement;
+
+function label(mode: LIGHT_DARK_MODE) {
+	button.setAttribute("aria-label", button.dataset[`label${mode[0].toUpperCase()}${mode.slice(1)}`] || mode);
+}
+
+label(getStoredTheme());
+
+button.addEventListener("click", () => {
+	const current = getStoredTheme();
+	const next = THEME_SEQUENCE[(THEME_SEQUENCE.indexOf(current) + 1) % THEME_SEQUENCE.length];
+	setTheme(next);
+	label(next);
+});
+
+// "System" follows the OS live.
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+	applyThemeToDocument(getStoredTheme());
+});
+</script>

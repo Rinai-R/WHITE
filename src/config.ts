@@ -11,73 +11,17 @@ import { LinkPreset } from "./types/config";
 export const siteConfig: SiteConfig = {
 	title: "Rinai 的私人花园",
 	subtitle: "博客",
-	keywords: ["Rinai", "博客", "技术", "生活"],
 	lang: "zh_CN",
-	translate: {
-		enable: true,
-		service: "client.edge",
-		defaultLanguage: "zh-CN",
-		autoDiscriminate: true,
-		ignoreClasses: ["ignore"],
-		ignoreTags: ["script", "style", "code", "pre"],
-	},
-	themeColor: {
-		hue: 250,
-		fixed: false,
-	},
 	defaultTheme: "system",
-	wallpaper: {
-		mode: "banner",
-		src: {
-			desktop: ["assets/images/rena.png"],
-			mobile: ["assets/images/rena.png"],
-		},
-		position: "center",
-		carousel: {
-			enable: false,
-			interval: 6,
-		},
-		banner: {
-			homeText: {
-				enable: true,
-				title: "Rinai 的私人花园",
-				subtitle: ["记录日常", "分享创造"],
-				typewriter: {
-					enable: true,
-					speed: 110,
-					deleteSpeed: 55,
-					pauseTime: 2400,
-				},
-			},
-			credit: {
-				enable: false,
-				text: "",
-				url: "https://blog.g-rinai.cn/",
-			},
-			navbar: {
-				transparentMode: "semifull",
-			},
-		},
-		fullscreen: {
-			zIndex: -1,
-			opacity: 0.85,
-			blur: 1.5,
-			navbar: {
-				transparentMode: "semi",
-			},
-		},
-	},
 	toc: {
 		enable: true,
 		depth: 2,
 	},
-	generateOgImages: false,
 	favicon: [
 		{
 			src: "/favicon/favicon.png",
 		},
 	],
-	showLastModified: true,
 };
 
 export const navBarConfig: NavBarConfig = {
@@ -120,7 +64,7 @@ export const licenseConfig: LicenseConfig = {
 };
 
 export const expressiveCodeConfig: ExpressiveCodeConfig = {
-	theme: "github-dark",
+	themes: ["github-light", "github-dark"],
 };
 
 export const musicPlayerConfig: MusicPlayerConfig = {

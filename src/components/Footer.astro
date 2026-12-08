@@ -1,21 +1,84 @@
 ---
-
 import { profileConfig } from "../config";
 import { url } from "../utils/url-utils";
 
 const currentYear = new Date().getFullYear();
+
+// UI-chrome language (labels such as "搜索"); post content is not translated.
+const languages = [
+	{ code: "zh_CN", label: "简体中文" },
+	{ code: "zh_TW", label: "繁體中文" },
+	{ code: "en", label: "English" },
+	{ code: "ja", label: "日本語" },
+	{ code: "ko", label: "한국어" },
+	{ code: "th", label: "ไทย" },
+	{ code: "vi", label: "Tiếng Việt" },
+	{ code: "tr", label: "Türkçe" },
+	{ code: "es", label: "Español" },
+	{ code: "id", label: "Bahasa Indonesia" },
+];
 ---
 
-<!--<div class="border-t border-[var(&#45;&#45;primary)] mx-16 border-dashed py-8 max-w-[var(&#45;&#45;page-width)] flex flex-col items-center justify-center px-6">-->
-<div class="transition border-t border-black/10 dark:border-white/15 my-10 border-dashed mx-32"></div>
-<!--<div class="transition bg-[oklch(92%_0.01_var(&#45;&#45;hue))] dark:bg-black rounded-2xl py-8 mt-4 mb-8 flex flex-col items-center justify-center px-6">-->
-<div class="transition border-dashed border-[oklch(85%_0.01_var(--hue))] dark:border-white/15 rounded-2xl mb-12 flex flex-col items-center justify-center px-6">
-    <div class="transition text-50 text-sm text-center">
-        &copy; <span id="copyright-year">{currentYear}</span> {profileConfig.name}. All Rights Reserved. /
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('rss.xml')}>RSS</a> /
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href={url('sitemap-index.xml')}>Sitemap</a><br>
-        Powered by
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://astro.build">Astro</a> &
-        <a class="transition link text-[var(--primary)] font-medium" target="_blank" href="https://github.com/saicaca/fuwari">Fuwari</a>
-    </div>
-</div>
+<footer class="site-footer">
+	<div class="page site-footer__inner">
+		<p>© {currentYear} {profileConfig.name}</p>
+		<nav class="site-footer__links" aria-label="站点">
+			<a class="ui-link" href={url("rss.xml")}>RSS</a>
+			<a class="ui-link" href={url("sitemap-index.xml")}>Sitemap</a>
+			<label class="site-footer__lang">
+				<span class="sr-only">Language</span>
+				<select id="ui-language" class="ui-link">
+					{languages.map((l) => <option value={l.code}>{l.label}</option>)}
+				</select>
+			</label>
+		</nav>
+	</div>
+</footer>
+
+<style>
+	.site-footer {
+		padding-bottom: max(2rem, env(safe-area-inset-bottom));
+	}
+
+	.site-footer__inner {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem 1.5rem;
+		padding-top: 1.5rem;
+		border-top: 1px solid var(--border);
+		font-size: 0.8125rem;
+		color: var(--muted);
+	}
+
+	.site-footer__links {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1.25rem;
+	}
+
+	.site-footer__lang select {
+		appearance: none;
+		background: transparent;
+		font-size: 0.8125rem;
+		cursor: pointer;
+		outline-offset: 2px;
+	}
+
+	/* iOS zooms into form controls under 16px. */
+	@media (pointer: coarse) {
+		.site-footer__lang select {
+			font-size: 16px;
+		}
+	}
+</style>
+
+<script>
+import { getCurrentLanguage, setCurrentLanguage } from "@i18n/translation";
+
+const select = document.getElementById("ui-language") as HTMLSelectElement;
+select.value = getCurrentLanguage();
+select.addEventListener("change", () => setCurrentLanguage(select.value));
+</script>

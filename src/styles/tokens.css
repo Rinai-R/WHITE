@@ -1,0 +1,94 @@
+/*
+ * Design tokens. One accent hue (250), two schemes, oklch throughout.
+ * Token names kept by retained components (music widget, search, admonitions,
+ * expressive-code) are mapped onto the new palette instead of renamed.
+ */
+:root {
+	color-scheme: light;
+	--hue: 250;
+
+	--bg: oklch(0.985 0.003 var(--hue));
+	--surface: oklch(0.965 0.004 var(--hue));
+	--fg: oklch(0.25 0.012 var(--hue));
+	--fg-soft: oklch(0.38 0.01 var(--hue));
+	--muted: oklch(0.52 0.01 var(--hue));
+	--faint: oklch(0.68 0.008 var(--hue));
+	--border: oklch(0.9 0.006 var(--hue));
+	--accent: oklch(0.52 0.13 var(--hue));
+	--accent-soft: oklch(0.93 0.03 var(--hue));
+	--code-bg: oklch(0.955 0.005 var(--hue));
+	--shadow-pop: 0 10px 30px -10px oklch(0.25 0.02 var(--hue) / 0.22), 0 0 0 1px var(--border);
+
+	--font-text: "Maple Mono", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", ui-sans-serif, system-ui, sans-serif;
+	--font-code: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+	--measure: 42rem;
+	--page-pad: 1.25rem;
+	--radius: 0.5rem;
+
+	--ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+
+	/* Compatibility names used by kept components. */
+	--primary: var(--accent);
+	--page-bg: var(--bg);
+	--card-bg: var(--bg);
+	--float-panel-bg: var(--bg);
+	--content-main: var(--fg);
+	--content-meta: var(--muted);
+	--line-divider: var(--border);
+	--line-color: var(--border);
+	--btn-content: var(--accent);
+	--btn-regular-bg: var(--surface);
+	--btn-regular-bg-hover: var(--accent-soft);
+	--btn-regular-bg-active: var(--accent-soft);
+	--btn-plain-bg: transparent;
+	--btn-plain-bg-hover: var(--surface);
+	--btn-plain-bg-active: var(--accent-soft);
+	--inline-code-bg: var(--code-bg);
+	--inline-code-color: var(--fg);
+	--selection-bg: oklch(0.9 0.05 var(--hue));
+	--codeblock-bg: var(--code-bg);
+	--codeblock-topbar-bg: oklch(0.93 0.006 var(--hue));
+	--codeblock-selection: oklch(0.88 0.05 var(--hue));
+	--license-block-bg: var(--surface);
+	--radius-large: var(--radius);
+	--scrollbar-bg: oklch(0.25 0.01 var(--hue) / 0.35);
+	/* Read by markdown-extend.styl (admonitions, GitHub cards). */
+	--tw-prose-body: var(--fg-soft);
+	--tw-prose-headings: var(--fg);
+	--scrollbar-bg-hover: oklch(0.25 0.01 var(--hue) / 0.5);
+
+	--admonitions-color-tip: oklch(0.55 0.12 180);
+	--admonitions-color-note: oklch(0.55 0.13 250);
+	--admonitions-color-important: oklch(0.55 0.14 310);
+	--admonitions-color-warning: oklch(0.6 0.13 70);
+	--admonitions-color-caution: oklch(0.55 0.19 25);
+}
+
+:root.dark {
+	color-scheme: dark;
+
+	--bg: oklch(0.17 0.006 var(--hue));
+	--surface: oklch(0.21 0.008 var(--hue));
+	--fg: oklch(0.9 0.006 var(--hue));
+	--fg-soft: oklch(0.8 0.008 var(--hue));
+	--muted: oklch(0.68 0.01 var(--hue));
+	--faint: oklch(0.5 0.01 var(--hue));
+	--border: oklch(0.28 0.008 var(--hue));
+	--accent: oklch(0.76 0.11 var(--hue));
+	--accent-soft: oklch(0.27 0.04 var(--hue));
+	--code-bg: oklch(0.21 0.008 var(--hue));
+	--shadow-pop: 0 12px 32px -12px oklch(0 0 0 / 0.6), 0 0 0 1px var(--border);
+
+	--selection-bg: oklch(0.4 0.08 var(--hue));
+	--codeblock-topbar-bg: oklch(0.24 0.008 var(--hue));
+	--codeblock-selection: oklch(0.36 0.06 var(--hue));
+	--scrollbar-bg: oklch(0.9 0.01 var(--hue) / 0.3);
+	--scrollbar-bg-hover: oklch(0.9 0.01 var(--hue) / 0.45);
+
+	--admonitions-color-tip: oklch(0.75 0.12 180);
+	--admonitions-color-note: oklch(0.76 0.11 250);
+	--admonitions-color-important: oklch(0.75 0.12 310);
+	--admonitions-color-warning: oklch(0.78 0.12 70);
+	--admonitions-color-caution: oklch(0.7 0.17 25);
+}

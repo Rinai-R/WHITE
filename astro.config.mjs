@@ -38,7 +38,7 @@ export default defineConfig({
 			animationClass: "transition-swup-", // see https://swup.js.org/options/#animationselector
 			// the default value `transition-` cause transition delay
 			// when the Tailwind class `transition-all` is used
-			containers: ["main", "#toc"],
+			containers: ["main"],
 			smoothScrolling: true,
 			// Swup cache + client:only islands can get out of sync and break hydration.
 			cache: false,
@@ -56,7 +56,11 @@ export default defineConfig({
 			},
 		}),
 		expressiveCode({
-			themes: [expressiveCodeConfig.theme, expressiveCodeConfig.theme],
+			themes: expressiveCodeConfig.themes,
+			// Follow the site toggle (html.dark), not the OS setting.
+			useDarkModeMediaQuery: false,
+			themeCssSelector: (theme) =>
+				theme.type === "dark" ? ":root.dark" : ":root:not(.dark)",
 			plugins: [
 				pluginCollapsibleSections(),
 				pluginLineNumbers(),
@@ -73,7 +77,7 @@ export default defineConfig({
 			},
 			styleOverrides: {
 				codeBackground: "var(--codeblock-bg)",
-				borderRadius: "0.75rem",
+				borderRadius: "0.5rem",
 				borderColor: "none",
 				codeFontSize: "0.875rem",
 				codeFontFamily:
