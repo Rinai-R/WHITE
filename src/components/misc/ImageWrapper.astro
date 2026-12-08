@@ -8,12 +8,28 @@ interface Props {
 	alt?: string;
 	position?: string;
 	basePath?: string;
+	/** Responsive widths for local images; emits srcset. Omit to keep the original size only. */
+	widths?: number[];
+	sizes?: string;
+	/** Above-the-fold image (LCP candidate): eager + high fetch priority. */
+	priority?: boolean;
 }
 
 import { Image } from "astro:assets";
 import { url } from "../../utils/url-utils";
 
-const { id, src, alt, position = "center", basePath = "/" } = Astro.props;
+const {
+	id,
+	src,
+	alt,
+	position = "center",
+	basePath = "/",
+	widths,
+	sizes,
+	priority = false,
+} = Astro.props;
+const loading = priority ? "eager" : "lazy";
+const fetchpriority = priority ? "high" : "auto";
 const className = Astro.props.class;
 
 const isLocal = !(
@@ -40,9 +56,11 @@ const isImage = imageExts.includes(extension) || (!extension && !isVideo);
 
 let asset: string | Record<string, unknown> | undefined;
 if (isLocal) {
-	const files = import.meta.glob("../../**", {
-		import: "default",
-	});
+	// Only media files: a bare "../../**" glob pulls every module under src/ (styles, components, content) into each page's bundle.
+	const files = import.meta.glob(
+		"../../**/*.{png,jpg,jpeg,avif,webp,svg,gif,mp4,webm,ogg,PNG,JPG,JPEG}",
+		{ import: "default" },
+	);
 	let normalizedPath = path
 		.normalize(path.join("../../", basePath, src))
 		.replace(/\\/g, "/");
@@ -85,7 +103,9 @@ const imageStyle = `object-position: ${position}`;
 		(() => {
 			if (typeof asset !== 'string') {
 				// asset is likely an object returned by import; pass through to Astro Image
-				return <Image src={asset as any} alt={alt || ""} class={imageClass} style={imageStyle}/>;
+				return widths
+					? <Image src={asset as any} alt={alt || ""} class={imageClass} style={imageStyle} widths={widths} sizes={sizes} loading={loading} fetchpriority={fetchpriority}/>
+					: <Image src={asset as any} alt={alt || ""} class={imageClass} style={imageStyle} loading={loading} fetchpriority={fetchpriority}/>;
 			}
 			// Fallback to plain <img> if asset is a string
 			return <img src={asset} alt={alt || ""} class={imageClass} style={imageStyle}/>;

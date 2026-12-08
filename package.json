@@ -31,7 +31,6 @@
 		"@iconify-json/fa6-regular": "^1.2.4",
 		"@iconify-json/fa6-solid": "^1.2.4",
 		"@iconify-json/material-symbols": "^1.2.87",
-		"@iconify/svelte": "^4.2.0",
 		"@swup/astro": "^1.8.0",
 		"@tailwindcss/typography": "^0.5.20",
 		"astro": "5.18.2",
@@ -64,11 +63,13 @@
 	"devDependencies": {
 		"@astrojs/ts-plugin": "^1.10.10",
 		"@biomejs/biome": "2.5.4",
+		"@iconify-json/eos-icons": "^1.2.4",
 		"@types/hast": "^3.0.5",
 		"@types/markdown-it": "^14.1.2",
 		"@types/mdast": "^4.0.4",
 		"@types/sanitize-html": "^2.16.1",
-		"music-metadata": "^11.14.0"
+		"music-metadata": "^11.14.0",
+		"unplugin-icons": "^24.0.0"
 	},
 	"packageManager": "pnpm@9.14.4"
 }

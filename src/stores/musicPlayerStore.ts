@@ -3,10 +3,10 @@ import { musicPlayerConfig } from "../config";
 import type { RepeatMode, Song } from "../types/music";
 import { getAssetPath } from "../utils/asset-path";
 
-export const STORAGE_KEY_VOLUME = "music-player-volume";
-export const SKIP_ERROR_DELAY = 1000;
+const STORAGE_KEY_VOLUME = "music-player-volume";
+const SKIP_ERROR_DELAY = 1000;
 
-export const DEFAULT_SONG: Song = {
+const DEFAULT_SONG: Song = {
 	id: 0,
 	title: "未播放",
 	artist: "—",
@@ -95,6 +95,8 @@ class MusicPlayerStore {
 			this.isInitialized = true;
 
 			this.audio = new Audio();
+			// new Audio() defaults to preload="auto", which downloads the whole track on every page view.
+			this.audio.preload = "metadata";
 			this.setupAudioListeners();
 			this.loadVolumeFromStorage();
 			this.registerInteractionHandler();
@@ -149,6 +151,18 @@ class MusicPlayerStore {
 				this.state.showError = false;
 				this.broadcastState();
 			}, 3000);
+			this.broadcastState();
+		});
+		// With preload="metadata" loadeddata may not fire until playback starts; metadata carries the duration.
+		this.audio.addEventListener("loadedmetadata", () => {
+			this.state.isLoading = false;
+			if (this.audio?.duration && this.audio.duration > 1) {
+				this.state.duration = Math.floor(this.audio.duration);
+				this.state.currentSong = {
+					...this.state.currentSong,
+					duration: this.state.duration,
+				};
+			}
 			this.broadcastState();
 		});
 		this.audio.addEventListener("loadeddata", () => {

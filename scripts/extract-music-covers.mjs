@@ -10,6 +10,9 @@ import * as mm from "music-metadata";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import sharp from "sharp";
+
+const COVER_SIZE = 256;
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
@@ -56,7 +59,10 @@ for (let i = 0; i < mp3Files.length; i++) {
 			const ext = pic.format.includes("png") ? "png" : "jpg";
 			const coverFile = `${baseName}.${ext}`;
 			const coverFullPath = path.join(coverDir, coverFile);
-			fs.writeFileSync(coverFullPath, pic.data);
+			// The player shows covers at 4rem; 256px covers 4x displays without shipping the full-size art.
+			await sharp(pic.data)
+				.resize(COVER_SIZE, COVER_SIZE, { fit: "cover" })
+				.toFile(coverFullPath);
 			coverPath = `/assets/music/cover/${coverFile}`;
 			console.log(`  ✓ 提取封面 → ${coverFile}`);
 		} else {

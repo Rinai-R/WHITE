@@ -55,6 +55,12 @@ const typewriter = config.banner?.homeText?.typewriter;
 const credit = config.banner?.credit;
 const showCredit = Boolean(credit?.enable && credit?.text);
 const creditUrl = credit?.url;
+
+// The banner is object-cover inside a box that is wider than tall on desktop
+// (58vh tall) and up to 38rem tall below lg, so the rendered image width is the
+// larger of the box width and box height x aspect (~2.26 for the current image).
+const bannerWidths = [960, 1440, 1920, 2560, 3840];
+const bannerSizes = "(max-width: 1023px) max(100vw, 1380px), max(100vw, 131vh)";
 ---
 
 <!-- Banner Wrapper -->
@@ -75,6 +81,9 @@ const creditUrl = credit?.url;
 								class:list={["block lg:hidden object-cover h-full w-full transition-transform duration-500 ease-out"]}
 								src={mobile}
 								position={config.position}
+								widths={bannerWidths}
+								sizes={bannerSizes}
+								priority={index === 0}
 							/>
 						)}
 						{desktop && (
@@ -83,6 +92,9 @@ const creditUrl = credit?.url;
 								class:list={["hidden lg:block object-cover h-full w-full transition-transform duration-500 ease-out"]}
 								src={desktop}
 								position={config.position}
+								widths={bannerWidths}
+								sizes={bannerSizes}
+								priority={index === 0}
 							/>
 						)}
 					</li>
@@ -96,6 +108,9 @@ const creditUrl = credit?.url;
 				class:list={["block lg:hidden object-cover h-full w-full transition duration-700 opacity-100"]}
 				src={fallbackMobile}
 				position={config.position}
+				widths={bannerWidths}
+				sizes={bannerSizes}
+				priority
 			/>
 			<ImageWrapper
 				id="banner"
@@ -103,6 +118,9 @@ const creditUrl = credit?.url;
 				class:list={["hidden lg:block object-cover h-full transition duration-700 opacity-100"]}
 				src={fallbackDesktop}
 				position={config.position}
+				widths={bannerWidths}
+				sizes={bannerSizes}
+				priority
 			/>
 		</div>
 	)}
