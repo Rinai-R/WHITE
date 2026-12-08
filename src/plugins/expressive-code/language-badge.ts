@@ -19,11 +19,12 @@ export function pluginLanguageBadge() {
         font-size: 0.75rem;
         font-weight: bold;
         text-transform: uppercase;
-        color: oklch(0.75 0.1 var(--hue));
-        background: oklch(0.33 0.035 var(--hue));
+        color: var(--muted);
+        background: var(--bg);
+        box-shadow: 0 0 0 1px var(--border);
         border-radius: 0.5rem;
         pointer-events: none;
-        transition: opacity 0.3s;
+        transition: opacity 150ms ease;
         opacity: 0;
       }
       .frame:not(.has-title):not(.is-terminal) {

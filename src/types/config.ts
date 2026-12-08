@@ -1,17 +1,9 @@
-import type {
-	DARK_MODE,
-	LIGHT_MODE,
-	SYSTEM_MODE,
-	WALLPAPER_BANNER,
-	WALLPAPER_FULLSCREEN,
-	WALLPAPER_NONE,
-} from "@constants/constants";
+import type { DARK_MODE, LIGHT_MODE, SYSTEM_MODE } from "@constants/constants";
 import type I18nKey from "@i18n/i18nKey";
 
 export type SiteConfig = {
 	title: string;
 	subtitle?: string;
-	keywords?: string[];
 	lang:
 		| "en"
 		| "zh"
@@ -28,78 +20,12 @@ export type SiteConfig = {
 		| "de"
 		| "ru"
 		| "ar";
-	translate?: {
-		enable: boolean;
-		service?: string;
-		defaultLanguage?: string;
-		showSelectTag?: boolean;
-		autoDiscriminate?: boolean;
-		ignoreClasses?: string[];
-		ignoreTags?: string[];
-	};
-	themeColor: {
-		hue: number;
-		fixed: boolean;
-	};
 	defaultTheme: typeof SYSTEM_MODE | typeof LIGHT_MODE | typeof DARK_MODE;
-	wallpaper: {
-		mode:
-			| typeof WALLPAPER_FULLSCREEN
-			| typeof WALLPAPER_BANNER
-			| typeof WALLPAPER_NONE;
-		src:
-			| string
-			| string[]
-			| {
-					desktop?: string | string[];
-					mobile?: string | string[];
-			  };
-		position?: "top" | "center" | "bottom";
-		carousel?: {
-			enable: boolean;
-			interval: number;
-		};
-		imageApi?: {
-			enable: boolean;
-			url: string;
-		};
-		banner?: {
-			homeText?: {
-				enable: boolean;
-				title?: string;
-				subtitle?: string | string[];
-				typewriter?: {
-					enable: boolean;
-					speed: number;
-					deleteSpeed: number;
-					pauseTime: number;
-				};
-			};
-			credit?: {
-				enable: boolean;
-				text: string;
-				url?: string;
-			};
-			navbar?: {
-				transparentMode?: "semi" | "full" | "semifull";
-			};
-		};
-		fullscreen?: {
-			zIndex?: number;
-			opacity?: number;
-			blur?: number;
-			navbar?: {
-				transparentMode?: "semi" | "full" | "semifull";
-			};
-		};
-	};
 	toc: {
 		enable: boolean;
 		depth: 1 | 2 | 3;
 	};
-	generateOgImages?: boolean;
 	favicon: Favicon[];
-	showLastModified?: boolean;
 };
 
 export type Favicon = {
@@ -152,13 +78,9 @@ export type LIGHT_DARK_MODE =
 	| typeof DARK_MODE
 	| typeof SYSTEM_MODE;
 
-export type WALLPAPER_MODE =
-	| typeof WALLPAPER_FULLSCREEN
-	| typeof WALLPAPER_BANNER
-	| typeof WALLPAPER_NONE;
-
 export type ExpressiveCodeConfig = {
-	theme: string;
+	/** [light, dark]; the dark one is applied under :root.dark. */
+	themes: [string, string];
 };
 
 export type MusicPlayerConfig = {

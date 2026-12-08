@@ -1,87 +1,43 @@
 ---
-import "@fontsource/roboto/400.css";
-import "@fontsource/roboto/500.css";
-import "@fontsource/roboto/700.css";
-
-import ConfigCarrier from "@components/ConfigCarrier.astro";
+import Footer from "@components/Footer.astro";
+import Header from "@components/Header.astro";
 import { profileConfig, siteConfig } from "@/config";
-import {
-	BANNER_HEIGHT,
-	BANNER_HEIGHT_EXTEND,
-	BANNER_HEIGHT_HOME,
-	DARK_MODE,
-	DEFAULT_THEME,
-	LIGHT_MODE,
-	MAIN_CONTENT_WIDTH,
-	PAGE_WIDTH,
-	SYSTEM_MODE,
-} from "../constants/constants";
+import { DARK_MODE, DEFAULT_THEME, SYSTEM_MODE } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
 import type { Favicon } from "../types/config";
-import { pathsEqual, url } from "../utils/url-utils";
+import { url } from "../utils/url-utils";
 import "katex/dist/katex.css";
+import "../styles/tokens.css";
+import "../styles/base.css";
+import "../styles/prose.css";
 import "../styles/expressive-code.css";
-import "../styles/main.css";
 import "../styles/markdown-extend.styl";
-import "../styles/markdown.css";
 import "../styles/photoswipe.css";
-import "../styles/scrollbar.css";
-import "../styles/transition.css";
-import "../styles/variables.styl";
-import "../styles/mobile-navbar.css";
-import "../styles/wallpaper-navbar-transparent.css";
-import "../styles/banner-styles.css";
 
 interface Props {
 	title?: string;
-	banner?: string;
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
 }
 
-let { title, banner, description, lang, setOGTypeArticle } = Astro.props;
+const { title, description, setOGTypeArticle } = Astro.props;
 
-// apply a class to the body element to decide the height of the banner, only used for initial page load
-// Swup can update the body for each page visit, but it's after the page transition, causing a delay for banner height change
-// so use Swup hooks instead to change the height immediately when a link is clicked
-const isHomePage = pathsEqual(Astro.url.pathname, url("/"));
-
-// defines global css variables
-// why doing this in Layout instead of GlobalStyles: https://github.com/withastro/astro/issues/6728#issuecomment-1502203757
-const configHue = siteConfig.themeColor.hue;
-
-// Derive banner enablement from wallpaper settings
-const wallpaperMode = siteConfig.wallpaper?.mode ?? "banner";
-const isBannerMode = wallpaperMode === "banner";
-const enableBanner = isBannerMode;
-
-let pageTitle: string;
-if (title) {
-	pageTitle = `${title} - ${siteConfig.title}`;
-} else {
-	pageTitle = `${siteConfig.title} - ${siteConfig.subtitle}`;
-}
+const pageTitle = title
+	? `${title} - ${siteConfig.title}`
+	: `${siteConfig.title} - ${siteConfig.subtitle}`;
 
 const favicons: Favicon[] =
 	siteConfig.favicon.length > 0 ? siteConfig.favicon : defaultFavicons;
 
-// const siteLang = siteConfig.lang.replace('_', '-')
-if (!lang) {
-	lang = `${siteConfig.lang}`;
-}
-const siteLang = lang.replace("_", "-");
+const siteLang = (Astro.props.lang || siteConfig.lang).replace("_", "-");
 ---
 
 <!DOCTYPE html>
-<html lang={siteLang} class="bg-[var(--page-bg)] transition text-[14px] md:text-[16px]"
-	  data-overlayscrollbars-initialize
->
+<html lang={siteLang}>
 	<head>
-
-		<title>{pageTitle}</title>
-
 		<meta charset="UTF-8" />
+		<title>{pageTitle}</title>
 		<meta name="description" content={description || pageTitle}>
 		<meta name="author" content={profileConfig.name}>
 
@@ -89,18 +45,17 @@ const siteLang = lang.replace("_", "-");
 		<meta property="og:url" content={Astro.url}>
 		<meta property="og:title" content={pageTitle}>
 		<meta property="og:description" content={description || pageTitle}>
-		{setOGTypeArticle ? (
-        <meta property="og:type" content="article" />
-        ) : (
-        <meta property="og:type" content="website" />
-        )}
+		<meta property="og:type" content={setOGTypeArticle ? "article" : "website"} />
 
 		<meta name="twitter:card" content="summary_large_image">
 		<meta property="twitter:url" content={Astro.url}>
 		<meta name="twitter:title" content={pageTitle}>
 		<meta name="twitter:description" content={description || pageTitle}>
 
-		<meta name="viewport" content="width=device-width" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+		<meta name="color-scheme" content="light dark" />
+		<meta name="theme-color" media="(prefers-color-scheme: light)" content="#fbfbfd" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14161a" />
 		<meta name="generator" content={Astro.generator} />
 		{favicons.map(favicon => (
 			<link rel="icon"
@@ -109,433 +64,36 @@ const siteLang = lang.replace("_", "-");
 				  media={favicon.theme && `(prefers-color-scheme: ${favicon.theme})`}
 			/>
 		))}
+		<link rel="preload" href="/fonts/MapleMonoNormal-Medium.ttf.woff2" as="font" type="font/woff2" crossorigin />
 
-		<!-- Set the theme before the page is rendered to avoid a flash -->
-		<script is:inline define:vars={{DEFAULT_THEME, LIGHT_MODE, DARK_MODE, SYSTEM_MODE, BANNER_HEIGHT_EXTEND, PAGE_WIDTH, configHue}}>
-			// Load the theme from local storage
+		<!-- Apply the stored theme before first paint. -->
+		<script is:inline define:vars={{DEFAULT_THEME, DARK_MODE, SYSTEM_MODE}}>
 			const theme = localStorage.getItem('theme') || DEFAULT_THEME;
-			switch (theme) {
-				case LIGHT_MODE:
-					document.documentElement.classList.remove('dark');
-					break
-				case DARK_MODE:
-					document.documentElement.classList.add('dark');
-					break
-				case SYSTEM_MODE:
-					if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
-						document.documentElement.classList.add('dark');
-					} else {
-						document.documentElement.classList.remove('dark');
-					}
-			}
-
-			// Load the hue from local storage
-			const hue = localStorage.getItem('hue') || configHue;
-			document.documentElement.style.setProperty('--hue', hue);
-
-			// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
-			let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
-			offset = offset - offset % 4;
-			document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
+			const dark = theme === DARK_MODE || (theme === SYSTEM_MODE && matchMedia('(prefers-color-scheme: dark)').matches);
+			document.documentElement.classList.toggle('dark', dark);
+			document.documentElement.dataset.themeMode = theme;
 		</script>
-		<style define:vars={{
-			configHue,
-			'page-width': `${PAGE_WIDTH}rem`,
-			'main-content-width': `${MAIN_CONTENT_WIDTH}rem`,
-		}}></style>  <!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why -->
-
 
 		<slot name="head"></slot>
 
 		<link rel="alternate" type="application/rss+xml" title={profileConfig.name} href={`${Astro.site}rss.xml`}/>
-
-		<style is:global>
-		  /* Semi mode: always show blurred card */
-		  #navbar[data-transparent-mode="semi"] > div {
-			backdrop-filter: blur(20px);
-			background: rgba(255, 255, 255, 0.55);
-			border: 1px solid rgba(255, 255, 255, 0.55);
-			border-radius: 0.75rem;
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-		  }
-		  /* Semifull mode: blurred card once the page is scrolled */
-		  #navbar[data-transparent-mode="semifull"].scrolled > div {
-			backdrop-filter: blur(20px);
-			background: rgba(255, 255, 255, 0.55);
-			border: 1px solid rgba(255, 255, 255, 0.55);
-			border-radius: 0.75rem;
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
-		  }
-		  /* Dark theme variants */
-		  :root.dark #navbar[data-transparent-mode="semi"] > div,
-		  :root.dark #navbar[data-transparent-mode="semifull"].scrolled > div {
-			background: rgba(0, 0, 0, 0.55);
-			border: 1px solid rgba(0, 0, 0, 0.55);
-			box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-		  }
-		</style>
-
 	</head>
-	<body class=" min-h-screen transition " class:list={[{"lg:is-home": isHomePage, "enable-banner": enableBanner}]}
-		  data-overlayscrollbars-initialize
-	>
-		<ConfigCarrier></ConfigCarrier>
-		<slot />
-
-		<!-- increase the page height during page transition to prevent the scrolling animation from jumping -->
-		<div id="page-height-extend" class="hidden h-[300vh]"></div>
-
+	<body>
+		<Header />
+		<main id="swup-container" class="page-main transition-swup-fade">
+			<slot />
+		</main>
+		<Footer />
 	</body>
 </html>
 
-<style is:global define:vars={{
-	'banner-height-home': `${BANNER_HEIGHT_HOME}vh`,
-	'banner-height': `${BANNER_HEIGHT}vh`,
-}}>
-@tailwind components;
-@layer components {
-	.enable-banner #banner-wrapper {
-		@apply h-[var(--banner-height-home)] translate-y-[var(--banner-height-extend)]
-	}
-	.enable-banner #banner {
-		@apply h-[var(--banner-height-home)] translate-y-0
-	}
-	.enable-banner #main-grid {
-		@apply translate-y-0 lg:translate-y-[var(--banner-height-extend)];
-	}
-	.enable-banner #top-row {
-		@apply h-[calc(var(--banner-height-home)_-_4.5rem)] transition-all duration-300
-	}
-	.enable-banner #sidebar-sticky {
-		@apply top-[calc(1rem_-_var(--banner-height-extend))]
-	}
-	.navbar-hidden {
-		@apply opacity-0 -translate-y-16
-	}
-}
-</style>
-
 <script>
-import 'overlayscrollbars/overlayscrollbars.css';
-import { OverlayScrollbars } from 'overlayscrollbars';
-import {getHue, getStoredTheme, setHue, setTheme} from "../utils/setting-utils";
-import {
-	BANNER_HEIGHT,
-	BANNER_HEIGHT_HOME,
-	BANNER_HEIGHT_EXTEND,
-	MAIN_PANEL_OVERLAPS_BANNER_HEIGHT
-} from "../constants/constants";
+import PhotoSwipeLightbox from "photoswipe/lightbox";
+import { onSwupReady } from "../utils/swup";
+import "photoswipe/style.css";
 
-const bannerEnabled = !!document.getElementById('banner-wrapper')
+let lightbox: PhotoSwipeLightbox | undefined;
 
-let swupRecoveryTimer: number | undefined;
-
-function clearAnimationFlags() {
-	if (swupRecoveryTimer) {
-		clearTimeout(swupRecoveryTimer);
-		swupRecoveryTimer = undefined;
-	}
-	document.documentElement.classList.remove('is-changing', 'is-animating');
-}
-
-function scheduleSwupRecovery() {
-	if (swupRecoveryTimer) {
-		clearTimeout(swupRecoveryTimer);
-	}
-	swupRecoveryTimer = window.setTimeout(clearAnimationFlags, 2000);
-}
-
-function setClickOutsideToClose(panel: string, ignores: string[]) {
-	const registry = (window as unknown as { __clickOutsideRegistry?: Set<string> }).__clickOutsideRegistry
-		?? ((window as unknown as { __clickOutsideRegistry: Set<string> }).__clickOutsideRegistry = new Set<string>());
-	if (registry.has(panel)) return;
-	registry.add(panel);
-
-	document.addEventListener("click", event => {
-		const panelDom = document.getElementById(panel);
-		if (!panelDom) {
-			return;
-		}
-		const tDom = event.target;
-		if (!(tDom instanceof Node)) return;		// Ensure the event target is an HTML Node
-		for (const ig of ignores) {
-			const ie = document.getElementById(ig);
-			if (ie === tDom || (ie?.contains(tDom))) {
-				return;
-			}
-		}
-		panelDom.classList.add("float-panel-closed");
-	});
-}
-setClickOutsideToClose("display-setting", ["display-setting", "display-settings-switch"])
-setClickOutsideToClose("search-panel", ["search-panel", "search-bar", "search-switch"])
-
-
-function loadTheme() {
-	const theme = getStoredTheme()
-	setTheme(theme)
-}
-
-function loadHue() {
-	setHue(getHue())
-}
-
-let katexObserver: IntersectionObserver | undefined;
-const katexObserverOptions = {
-	root: null,
-	rootMargin: '100px',
-	threshold: 0.1
-};
-
-const processKatexElement = (element: HTMLElement) => {
-	if (!element.parentNode) return;
-	if (element.hasAttribute('data-scrollbar-initialized')) return;
-
-	const container = document.createElement('div');
-	container.className = 'katex-display-container';
-	container.setAttribute('aria-label', 'scrollable container for formulas');
-
-	element.parentNode.insertBefore(container, element);
-	container.appendChild(element);
-
-	OverlayScrollbars(container, {
-		scrollbars: {
-			theme: 'scrollbar-base scrollbar-auto',
-			autoHide: 'leave',
-			autoHideDelay: 500,
-			autoHideSuspend: false
-		}
-	});
-
-	element.setAttribute('data-scrollbar-initialized', 'true');
-};
-
-function ensureKatexObserver() {
-	if (katexObserver) return;
-	katexObserver = new IntersectionObserver((entries, observer) => {
-		entries.forEach(entry => {
-			if (entry.isIntersecting) {
-				processKatexElement(entry.target as HTMLElement);
-				observer.unobserve(entry.target);
-			}
-		});
-	}, katexObserverOptions);
-}
-
-function initCustomScrollbar() {
-	const bodyElement = document.body;
-	if (!bodyElement) return;
-
-	ensureKatexObserver();
-	const katexElements = document.querySelectorAll('.katex-display') as NodeListOf<HTMLElement>;
-	katexElements.forEach(element => {
-		if (!element.hasAttribute('data-scrollbar-initialized')) {
-			katexObserver?.observe(element);
-		}
-	});
-}
-
-function showBanner() {
-	if (!bannerEnabled) return;
-
-	const banner = document.getElementById('banner');
-	if (!banner) {
-		console.error('Banner element not found');
-		return;
-	}
-
-	banner.classList.remove('opacity-0', 'scale-105');
-}
-
-function init() {
-	loadTheme();
-	loadHue();
-	initCustomScrollbar();
-	showBanner();
-}
-
-/* Load settings when entering the site */
-if (document.readyState === 'loading') {
-	document.addEventListener('DOMContentLoaded', init, { once: true });
-} else {
-	init();
-}
-
-const setupLayoutSwupHooks = () => {
-	// In dev, swup's cached HTML can get out of sync with hot-updated JS and break islands.
-	if (import.meta.env.DEV) {
-		try {
-			window.swup?.cache?.empty?.();
-		} catch (error) {
-			console.warn('Failed to clear swup cache in dev:', error);
-		}
-	}
-	window.swup.hooks.on('link:click', () => {
-		// Remove the delay for the first time page load
-		document.documentElement.style.setProperty('--content-delay', '0ms')
-	})
-	window.swup.hooks.on('content:replace', () => {
-		initCustomScrollbar();
-		scheduleSwupRecovery();
-		refreshScrollTargets();
-		updateScrollThresholds();
-		requestScrollUpdate();
-	});
-	window.swup.hooks.on('visit:start', () => {
-		if (import.meta.env.DEV) {
-			window.swup?.cache?.empty?.();
-		}
-		scheduleSwupRecovery();
-
-		// increase the page height during page transition to prevent the scrolling animation from jumping
-		const heightExtend = document.getElementById('page-height-extend')
-		if (heightExtend) {
-			heightExtend.classList.remove('hidden')
-		}
-
-		// Hide the TOC while scrolling back to top
-		let toc = document.getElementById('toc-wrapper');
-		if (toc) {
-			toc.classList.add('toc-not-ready')
-		}
-	});
-	window.swup.hooks.on('page:view', () => {
-		// hide the temp high element when the transition is done
-		const heightExtend = document.getElementById('page-height-extend')
-		if (heightExtend) {
-			heightExtend.classList.remove('hidden')
-		}
-		refreshScrollTargets();
-		updateScrollThresholds();
-		requestScrollUpdate();
-	});
-	window.swup.hooks.on('visit:end', (_visit: {to: {url: string}}) => {
-		setTimeout(() => {
-			const heightExtend = document.getElementById('page-height-extend')
-			if (heightExtend) {
-				heightExtend.classList.add('hidden')
-			}
-
-			clearAnimationFlags();
-            // Just make the transition looks better
-            const toc = document.getElementById('toc-wrapper');
-            if (toc) {
-                toc.classList.remove('toc-not-ready')
-            }
-        }, 200)
-	});
-};
-
-let layoutSwupHooksBound = false;
-const initLayoutSwupHooks = () => {
-	if (layoutSwupHooksBound || !window.swup?.hooks) return layoutSwupHooksBound;
-	setupLayoutSwupHooks();
-	layoutSwupHooksBound = true;
-	return true;
-};
-
-if (!initLayoutSwupHooks()) {
-	let layoutSwupPollTimer: ReturnType<typeof setInterval>;
-	const onLayoutSwupReady = () => {
-		if (initLayoutSwupHooks()) clearInterval(layoutSwupPollTimer);
-	};
-	document.addEventListener('swup:enable', onLayoutSwupReady, { once: true });
-	layoutSwupPollTimer = setInterval(onLayoutSwupReady, 100);
-	setTimeout(() => clearInterval(layoutSwupPollTimer), 10000);
-}
-
-let backToTopBtn = document.getElementById('back-to-top-btn');
-let toc = document.getElementById('toc-wrapper');
-let navbar = document.getElementById('navbar-wrapper');
-
-let scrollTicking = false;
-let resizeTicking = false;
-let lastScrollTop = -1;
-let bannerHeightPx = 0;
-let navbarHideThreshold = 0;
-
-function refreshScrollTargets() {
-	backToTopBtn = document.getElementById('back-to-top-btn');
-	toc = document.getElementById('toc-wrapper');
-	navbar = document.getElementById('navbar-wrapper');
-}
-
-function updateBannerHeightExtend() {
-	// calculate the --banner-height-extend, which needs to be a multiple of 4 to avoid blurry text
-	let offset = Math.floor(window.innerHeight * (BANNER_HEIGHT_EXTEND / 100));
-	offset = offset - offset % 4;
-	document.documentElement.style.setProperty('--banner-height-extend', `${offset}px`);
-}
-
-function updateScrollThresholds() {
-	const viewportHeight = window.innerHeight || document.documentElement.clientHeight || 0;
-	bannerHeightPx = viewportHeight * (BANNER_HEIGHT / 100);
-
-	if (!bannerEnabled) {
-		navbarHideThreshold = -1;
-		return;
-	}
-
-	const NAVBAR_HEIGHT = 72;
-	const MAIN_PANEL_EXCESS_HEIGHT = MAIN_PANEL_OVERLAPS_BANNER_HEIGHT * 16; // The height the main panel overlaps the banner
-
-	let bannerHeight = BANNER_HEIGHT;
-	if (document.body.classList.contains('lg:is-home') && window.innerWidth >= 1024) {
-		bannerHeight = BANNER_HEIGHT_HOME;
-	}
-	navbarHideThreshold = viewportHeight * (bannerHeight / 100) - NAVBAR_HEIGHT - MAIN_PANEL_EXCESS_HEIGHT - 16;
-}
-
-function updateScrollUI() {
-	scrollTicking = false;
-	const scrollTop = window.scrollY || document.documentElement.scrollTop || document.body.scrollTop || 0;
-	if (scrollTop === lastScrollTop) return;
-	lastScrollTop = scrollTop;
-
-	if (backToTopBtn) {
-		backToTopBtn.classList.toggle('hide', scrollTop <= bannerHeightPx);
-	}
-
-	if (bannerEnabled && toc) {
-		toc.classList.toggle('toc-hide', scrollTop <= bannerHeightPx);
-	}
-
-	if (bannerEnabled && navbar && navbarHideThreshold >= 0) {
-		navbar.classList.toggle('navbar-hidden', scrollTop >= navbarHideThreshold);
-	}
-}
-
-function requestScrollUpdate() {
-	if (scrollTicking) return;
-	scrollTicking = true;
-	requestAnimationFrame(updateScrollUI);
-}
-
-function requestResizeUpdate() {
-	if (resizeTicking) return;
-	resizeTicking = true;
-	requestAnimationFrame(() => {
-		resizeTicking = false;
-		updateBannerHeightExtend();
-		updateScrollThresholds();
-		updateScrollUI();
-	});
-}
-
-refreshScrollTargets();
-updateScrollThresholds();
-updateScrollUI();
-
-window.addEventListener('scroll', requestScrollUpdate, { passive: true });
-window.addEventListener('resize', requestResizeUpdate, { passive: true });
-
-</script>
-
-<script>
-import PhotoSwipeLightbox from "photoswipe/lightbox"
-import "photoswipe/style.css"
-
-let lightbox: PhotoSwipeLightbox
 function createPhotoSwipe() {
 	lightbox = new PhotoSwipeLightbox({
 		gallery: ".custom-md img, #post-cover img, .note-images img",
@@ -547,76 +105,29 @@ function createPhotoSwipe() {
 		wheelToZoom: true,
 		arrowPrev: false,
 		arrowNext: false,
-		imageClickAction: 'close',
-		tapAction: 'close',
-		doubleTapAction: 'zoom',
-	})
+		imageClickAction: "close",
+		tapAction: "close",
+		doubleTapAction: "zoom",
+	});
 
 	lightbox.addFilter("domItemData", (itemData, element) => {
 		if (element instanceof HTMLImageElement) {
-			itemData.src = element.src
-
-			itemData.w = Number(element.naturalWidth || window.innerWidth)
-			itemData.h = Number(element.naturalHeight || window.innerHeight)
-
-			itemData.msrc = element.src
+			itemData.src = element.currentSrc || element.src;
+			itemData.w = Number(element.naturalWidth || window.innerWidth);
+			itemData.h = Number(element.naturalHeight || window.innerHeight);
+			itemData.msrc = element.currentSrc || element.src;
 		}
+		return itemData;
+	});
 
-		return itemData
-	})
-
-	lightbox.init()
+	lightbox.init();
 }
 
-function destroyPhotoSwipe() {
-	if (!lightbox) return;
-	lightbox.destroy?.();
-	lightbox = undefined as unknown as PhotoSwipeLightbox;
-}
+createPhotoSwipe();
 
-function ensurePhotoSwipe() {
-	if (!lightbox) {
-		createPhotoSwipe();
-	}
-}
-
-const setup = () => {
-	ensurePhotoSwipe();
-	window.swup.hooks.on("page:view", () => {
-		ensurePhotoSwipe();
-	})
-
-	window.swup.hooks.on(
-		"content:replace",
-		() => {
-			destroyPhotoSwipe();
-		},
-		{ before: true },
-	)
-}
-
-// Initialize Swup hooks when ready
-// In production, swup may initialize after this script loads
-// (@swup/astro may not dispatch 'swup:enable', so we also poll)
-let photoSwipeHooksBound = false;
-const initSwupHooks = () => {
-	if (photoSwipeHooksBound || !window.swup?.hooks) return photoSwipeHooksBound;
-	setup();
-	photoSwipeHooksBound = true;
-	return true;
-};
-
-if (!initSwupHooks()) {
-	let swupPollTimer: ReturnType<typeof setInterval>;
-	const onSwupReady = () => {
-		if (initSwupHooks()) {
-			clearInterval(swupPollTimer);
-		}
-	};
-	// Fallback: poll for window.swup since 'swup:enable' event may not fire
-	document.addEventListener('swup:enable', onSwupReady, { once: true });
-	swupPollTimer = setInterval(onSwupReady, 100);
-	// Safety: stop polling after 10s regardless
-	setTimeout(() => clearInterval(swupPollTimer), 10000);
-}
+// Swup replaces <main>; rebind the lightbox to the new content.
+onSwupReady(() => {
+	window.swup.hooks.on("content:replace", () => lightbox?.destroy(), { before: true });
+	window.swup.hooks.on("page:view", () => createPhotoSwipe());
+});
 </script>
