@@ -76,19 +76,6 @@ export async function getSortedNotes() {
 
 	return sorted;
 }
-export type NoteForList = {
-	slug: string;
-	data: CollectionEntry<"notes">["data"];
-};
-
-export async function getSortedNotesList(): Promise<NoteForList[]> {
-	const sortedFullNotes = await getRawSortedNotes();
-
-	return sortedFullNotes.map((note) => ({
-		slug: note.slug,
-		data: note.data,
-	}));
-}
 export type Tag = {
 	name: string;
 	count: number;
