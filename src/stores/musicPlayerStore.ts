@@ -38,6 +38,8 @@ class MusicPlayerStore {
 	private state: MusicPlayerState;
 	private isInitialized = false;
 	private isInitializing = false;
+	/** Track chosen but not attached yet: the element gets a src only when playback starts. */
+	private pendingSrc: string | null = null;
 	private listeners = new Set<(state: MusicPlayerState) => void>();
 
 	constructor() {
@@ -95,8 +97,10 @@ class MusicPlayerStore {
 			this.isInitialized = true;
 
 			this.audio = new Audio();
-			// new Audio() defaults to preload="auto", which downloads the whole track on every page view.
-			this.audio.preload = "metadata";
+			// new Audio() defaults to preload="auto", which downloaded the whole track on every page view.
+			// "metadata" is not enough either: Chrome scans VBR MP3s to compute the duration. Durations
+			// come from music.json instead, and nothing is fetched until the reader presses play.
+			this.audio.preload = "none";
 			this.setupAudioListeners();
 			this.loadVolumeFromStorage();
 			this.registerInteractionHandler();
@@ -153,7 +157,7 @@ class MusicPlayerStore {
 			}, 3000);
 			this.broadcastState();
 		});
-		// With preload="metadata" loadeddata may not fire until playback starts; metadata carries the duration.
+		// Fires once playback has fetched the header; refines the duration taken from music.json.
 		this.audio.addEventListener("loadedmetadata", () => {
 			this.state.isLoading = false;
 			if (this.audio?.duration && this.audio.duration > 1) {
@@ -231,17 +235,24 @@ class MusicPlayerStore {
 	private loadSong(song: Song, autoPlay = true): void {
 		if (!song) return;
 		this.state.currentSong = { ...song };
-		this.state.isLoading = !!song.url;
+		this.state.duration = song.duration;
+		this.state.isLoading = autoPlay && !!song.url;
 		if (autoPlay) this.state.isPlaying = true;
 		if (this.audio) {
-			this.audio.src = getAssetPath(song.url);
-			this.audio.load();
+			const src = getAssetPath(song.url);
 			if (autoPlay) {
+				this.pendingSrc = null;
+				this.audio.src = src;
+				this.audio.load();
 				this.audio.play().catch(() => {
 					this.state.autoplayFailed = true;
 					this.state.isPlaying = false;
 					this.broadcastState();
 				});
+			} else {
+				// Even with preload="none" Chrome sometimes buffers a src'd element; keep it empty.
+				this.audio.removeAttribute("src");
+				this.pendingSrc = src;
 			}
 		}
 		this.broadcastState();
@@ -252,6 +263,10 @@ class MusicPlayerStore {
 		if (this.state.isPlaying) {
 			this.audio.pause();
 		} else {
+			if (this.pendingSrc) {
+				this.audio.src = this.pendingSrc;
+				this.pendingSrc = null;
+			}
 			this.audio.play().catch(() => {});
 		}
 	}

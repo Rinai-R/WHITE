@@ -45,10 +45,13 @@ for (let i = 0; i < mp3Files.length; i++) {
 	let title = baseName;
 	let artist = "未知艺术家";
 	let coverPath = "/assets/music/cover/default.webp";
+	// The player shows this before any audio is fetched (it uses preload="none").
+	let duration = 0;
 
 	try {
-		const meta = await mm.parseFile(filePath);
+		const meta = await mm.parseFile(filePath, { duration: true });
 		const tags = meta.common;
+		duration = Math.floor(meta.format.duration ?? 0);
 
 		if (tags.title) title = tags.title;
 		if (tags.artist) artist = tags.artist;
@@ -78,7 +81,7 @@ for (let i = 0; i < mp3Files.length; i++) {
 		artist,
 		cover: coverPath,
 		url: `/assets/music/mp3/${file}`,
-		duration: 0,
+		duration,
 	});
 }
 
