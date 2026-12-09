@@ -98,8 +98,10 @@ const isCurrent = (link: NavBarLink) =>
 	/* Breakpoints in em so they move with the reader's font size. */
 	@media (max-width: 47.99em) {
 		/* Actions already sit at margin-left: auto; a smaller minimum gap keeps the title whole. */
+		/* Side padding capped in px: at 200% text it would otherwise eat 80px of a 320px row. */
 		.site-header__inner {
 			gap: min(0.5rem, 8px);
+			padding-inline: min(var(--page-pad), 20px);
 		}
 
 		/* The language list is short: it stays a menu under its own button. */
@@ -123,8 +125,9 @@ const isCurrent = (link: NavBarLink) =>
 		overflow: hidden;
 		text-overflow: ellipsis;
 		flex: 1 1 0;
-		/* Truncates with an ellipsis but never collapses to nothing. */
-		min-width: min(7.5rem, 25vw);
+		/* Truncates with an ellipsis but never collapses to nothing
+		   (20vw: 320px phones at 200% text still fit five buttons). */
+		min-width: min(7.5rem, 20vw);
 	}
 
 	.site-header__nav {
@@ -147,6 +150,19 @@ const isCurrent = (link: NavBarLink) =>
 	/* Inline nav only when it fits; .is-compact is set by the script below when the
 	   labels (longer in some languages, larger with enlarged text) would overflow. */
 	@media (min-width: 48em) {
+		/* Long labels (en, es, vi, tr, id): tighter gaps and the title may truncate, so the nav stays inline. */
+		.site-header__inner.is-tight {
+			gap: min(1rem, 16px);
+		}
+
+		.site-header__inner.is-tight .site-header__nav {
+			gap: 0.625rem;
+		}
+
+		.site-header__inner.is-tight .site-header__brand {
+			min-width: 2em;
+		}
+
 		.site-header__inner:not(.is-compact) .site-header__nav {
 			display: flex;
 		}
@@ -255,12 +271,20 @@ const inner = document.querySelector<HTMLElement>(".site-header__inner");
 const brand = document.querySelector<HTMLElement>(".site-header__brand");
 function fitNav() {
 	if (!inner || !brand) return;
-	inner.classList.remove("is-compact");
-	const overflows = inner.scrollWidth > inner.clientWidth || brand.scrollWidth > brand.clientWidth;
-	inner.classList.toggle("is-compact", overflows);
+	const over = () => inner.scrollWidth > inner.clientWidth;
+	inner.classList.remove("is-compact", "is-tight");
+	if (!over() && brand.scrollWidth <= brand.clientWidth) return;
+	inner.classList.add("is-tight");
+	if (!over()) return;
+	inner.classList.remove("is-tight");
+	inner.classList.add("is-compact");
 }
 if (inner) {
-	new ResizeObserver(fitNav).observe(inner);
+	// The actions group grows when lazily mounted buttons (search) appear.
+	const ro = new ResizeObserver(fitNav);
+	ro.observe(inner);
+	const actions = inner.querySelector(".site-header__actions");
+	if (actions) ro.observe(actions);
 	window.addEventListener(LANGUAGE_CHANGE_EVENT, () => requestAnimationFrame(fitNav));
 	document.fonts.ready.then(fitNav);
 	// Labels may be translated after this script runs (stored UI language).

@@ -51,6 +51,7 @@ export const vi: Translation = {
 	[Key.adjacentPosts]: "Bài liền kề",
 	[Key.adjacentNotes]: "Ghi chú liền kề",
 	[Key.licensedUnder]: "Cấp phép theo",
+	[Key.language]: "Ngôn ngữ",
 	[Key.licenseSuffix]: "",
 	[Key.updatedOn]: "Cập nhật",
 };

@@ -51,6 +51,7 @@ export const ko: Translation = {
 	[Key.adjacentPosts]: "이전·다음 글",
 	[Key.adjacentNotes]: "이전·다음 메모",
 	[Key.licensedUnder]: "",
+	[Key.language]: "언어",
 	[Key.licenseSuffix]: "라이선스",
 	[Key.updatedOn]: "업데이트",
 };

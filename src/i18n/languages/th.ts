@@ -51,6 +51,7 @@ export const th: Translation = {
 	[Key.adjacentPosts]: "บทความใกล้เคียง",
 	[Key.adjacentNotes]: "บันทึกใกล้เคียง",
 	[Key.licensedUnder]: "อนุญาตภายใต้",
+	[Key.language]: "ภาษา",
 	[Key.licenseSuffix]: "",
 	[Key.updatedOn]: "อัปเดต",
 };

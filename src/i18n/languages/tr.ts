@@ -51,6 +51,7 @@ export const tr: Translation = {
 	[Key.adjacentPosts]: "Komşu yazılar",
 	[Key.adjacentNotes]: "Komşu notlar",
 	[Key.licensedUnder]: "",
+	[Key.language]: "Dil",
 	[Key.licenseSuffix]: "lisansı ile",
 	[Key.updatedOn]: "Güncellendi",
 };

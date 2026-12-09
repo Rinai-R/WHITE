@@ -1,6 +1,8 @@
 ---
 import { Icon } from "astro-icon/components";
 import { siteConfig } from "../config";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
 
 // UI-chrome language (labels such as "搜索"); post content is not translated.
 const languages = [
@@ -20,11 +22,13 @@ const initial =
 ---
 
 <div class="relative">
-	<button type="button" class="icon-btn" aria-label="Language" aria-haspopup="true"
+	<button type="button" class="icon-btn" aria-label={i18n(I18nKey.language)}
+		data-i18n-key={I18nKey.language} data-i18n-attr="aria-label" aria-haspopup="true"
 		aria-expanded="false" aria-controls="lang-panel" data-popover-trigger="lang-panel">
 		<Icon name="material-symbols:translate-rounded" aria-hidden="true" />
 	</button>
-	<div id="lang-panel" class="popover lang__panel" data-state="closed" role="group" aria-label="Language">
+	<div id="lang-panel" class="popover lang__panel" data-state="closed" role="group" aria-label={i18n(I18nKey.language)}
+		data-i18n-key={I18nKey.language} data-i18n-attr="aria-label">
 		{languages.map((l) => (
 			<button type="button" class="lang__option" data-lang={l.code}
 				lang={l.code.replace("_", "-")} aria-pressed={l.code === initial.code ? "true" : "false"}>
@@ -39,7 +43,9 @@ const initial =
 	.lang__panel {
 		display: flex;
 		flex-direction: column;
-		min-width: 12rem;
+		/* Enlarged text: never wider than the page column. */
+		min-width: min(12rem, calc(100vw - 2 * var(--page-pad)));
+		max-width: calc(100vw - 2 * var(--page-pad));
 		max-height: min(28rem, 70dvh);
 		overflow-y: auto;
 		overscroll-behavior: contain;
@@ -97,6 +103,24 @@ function render(code: string) {
 }
 
 render(getCurrentLanguage());
+
+// The menu hangs from its button's right edge; with enlarged text it can be wider than the
+// room to the left. Shift it right and cap its width so it stays inside the page padding.
+function place() {
+	if (!panel || panel.dataset.state !== "open") return;
+	const row = panel.closest(".site-header__inner")?.getBoundingClientRect();
+	if (!row) return;
+	panel.style.right = "";
+	// Layout sizes, not the rect: the panel is mid scale-in when this runs.
+	const anchor = panel.offsetParent?.getBoundingClientRect();
+	if (!anchor) return;
+	const left = anchor.right - panel.offsetWidth;
+	if (left < row.left) panel.style.right = `${left - row.left}px`;
+}
+if (panel) {
+	new MutationObserver(place).observe(panel, { attributes: true, attributeFilter: ["data-state"] });
+	window.addEventListener("resize", place);
+}
 
 for (const o of options) {
 	o.addEventListener("click", () => {

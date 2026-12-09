@@ -50,6 +50,7 @@ enum I18nKey {
 	adjacentPosts = "adjacentPosts",
 	adjacentNotes = "adjacentNotes",
 	licensedUnder = "licensedUnder",
+	language = "language",
 	licenseSuffix = "licenseSuffix",
 	updatedOn = "updatedOn",
 }

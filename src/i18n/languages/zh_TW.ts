@@ -51,6 +51,7 @@ export const zh_TW: Translation = {
 	[Key.adjacentPosts]: "相鄰文章",
 	[Key.adjacentNotes]: "相鄰日記",
 	[Key.licensedUnder]: "以",
+	[Key.language]: "語言",
 	[Key.licenseSuffix]: "協議授權",
 	[Key.updatedOn]: "更新於",
 };

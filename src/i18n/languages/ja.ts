@@ -51,6 +51,7 @@ export const ja: Translation = {
 	[Key.adjacentPosts]: "前後の記事",
 	[Key.adjacentNotes]: "前後のメモ",
 	[Key.licensedUnder]: "",
+	[Key.language]: "言語",
 	[Key.licenseSuffix]: "ライセンス",
 	[Key.updatedOn]: "更新",
 };

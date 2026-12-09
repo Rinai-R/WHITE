@@ -51,6 +51,7 @@ export const es: Translation = {
 	[Key.adjacentPosts]: "Artículos contiguos",
 	[Key.adjacentNotes]: "Notas contiguas",
 	[Key.licensedUnder]: "Con licencia",
+	[Key.language]: "Idioma",
 	[Key.licenseSuffix]: "",
 	[Key.updatedOn]: "Actualizado",
 };
