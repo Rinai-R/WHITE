@@ -15,6 +15,19 @@ if (!friendsPage) {
 }
 
 const { Content } = await render(friendsPage);
+
+// Local copies come from `pnpm fetch-avatars`; a friend added without running it keeps the remote icon.
+const friends = friendsItems.map((item) => {
+	const host = new URL(item.siteUrl).hostname;
+	const local = `/assets/friends/${host}.webp`;
+	return {
+		...item,
+		host,
+		avatar: existsSync(join(process.cwd(), "public", local))
+			? local
+			: item.siteIcon,
+	};
+});
 ---
 <Layout title={i18n(I18nKey.friends)} titleKey={I18nKey.friends} description={i18n(I18nKey.friends)}>
 	<div class="page">
