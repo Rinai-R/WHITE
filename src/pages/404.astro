@@ -1,0 +1,37 @@
+---
+import Layout from "@layouts/Layout.astro";
+import { url } from "@utils/url-utils";
+---
+
+<Layout title="404">
+	<div class="page not-found">
+		<p class="eyebrow mono">404</p>
+		<h1 class="page-title">这一页不存在</h1>
+		<p class="muted">Page not found.</p>
+		<p class="not-found__links">
+			<a class="ui-link" href={url("/")}>← 首页 / Home</a>
+			<a class="ui-link" href={url("/archive/")}>归档 / Archive</a>
+		</p>
+	</div>
+</Layout>
+
+<style>
+	.not-found {
+		padding-block: 3rem;
+	}
+
+	.not-found .page-title {
+		margin-top: 0.5rem;
+	}
+
+	.not-found .muted {
+		margin-top: 0.25rem;
+	}
+
+	.not-found__links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.5rem;
+		margin-top: 2rem;
+	}
+</style>

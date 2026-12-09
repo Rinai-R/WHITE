@@ -4,3 +4,6 @@ exclude_selectors:
   - "[data-pagefind-ignore]"
   - ".search-panel"
   - "#search-panel"
+  # Expressive Code line numbers and copy-button markup, so excerpts show only code text
+  - ".gutter"
+  - ".copy-btn"

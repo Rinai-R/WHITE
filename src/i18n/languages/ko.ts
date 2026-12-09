@@ -10,13 +10,8 @@ export const ko: Translation = {
 
 	[Key.tags]: "태그",
 	[Key.categories]: "카테고리",
-	[Key.recentPosts]: "최근 게시물",
 
-	[Key.comments]: "댓글",
-
-	[Key.untitled]: "제목 없음",
 	[Key.uncategorized]: "분류되지 않음",
-	[Key.noTags]: "태그 없음",
 	[Key.pinned]: "고정됨",
 
 	[Key.wordCount]: "단어",
@@ -26,18 +21,11 @@ export const ko: Translation = {
 	[Key.postCount]: "게시물",
 	[Key.postsCount]: "게시물",
 	[Key.friends]: "친구",
-	[Key.themeColor]: "테마 색상",
 
 	[Key.lightMode]: "밝은 모드",
 	[Key.darkMode]: "어두운 모드",
 	[Key.systemMode]: "시스템 모드",
 
-	[Key.more]: "더 보기",
-
-	[Key.author]: "저자",
-	[Key.publishedAt]: "게시일",
-	[Key.license]: "라이선스",
-	[Key.musicBox]: "뮤직박스",
 	[Key.musicPlayer]: "뮤직박스",
 	[Key.musicBoxPlay]: "재생",
 	[Key.musicBoxPause]: "일시 정지",
@@ -48,9 +36,19 @@ export const ko: Translation = {
 	[Key.musicBoxVolume]: "음량",
 	[Key.musicBoxMute]: "음소거",
 	[Key.musicBoxUnmute]: "음소거 해제",
-	[Key.musicBoxShuffle]: "셔플",
-	[Key.musicBoxRepeat]: "반복",
-	[Key.musicBoxRepeatOne]: "1곡 반복",
 	[Key.musicBoxProgress]: "진행",
-	[Key.musicBoxCover]: "커버",
+	[Key.posts]: "글",
+	[Key.newer]: "최신",
+	[Key.older]: "이전",
+	[Key.all]: "전체",
+	[Key.toc]: "목차",
+	[Key.noResults]: "결과 없음",
+	[Key.noPosts]: "아직 글이 없습니다.",
+	[Key.mainNav]: "주 메뉴",
+	[Key.menu]: "메뉴",
+	[Key.pagination]: "페이지",
+	[Key.aboutMe]: "소개",
+	[Key.adjacentPosts]: "이전·다음 글",
+	[Key.adjacentNotes]: "이전·다음 메모",
+	[Key.licensedUnder]: "라이선스",
 };

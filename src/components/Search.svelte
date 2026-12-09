@@ -82,7 +82,7 @@ onMount(() => {
 </script>
 
 <div class="relative">
-	<button class="icon-btn" aria-label={i18n(I18nKey.search)} aria-expanded="false"
+	<button class="icon-btn" aria-label={i18n(I18nKey.search)} data-i18n-key={I18nKey.search} data-i18n-attr="aria-label" aria-expanded="false"
 		aria-controls="search-panel" data-popover-trigger="search-panel"
 		on:pointerenter={loadPagefind} on:focus={loadPagefind}>
 		<Icon icon="material-symbols:search" />
@@ -108,7 +108,7 @@ onMount(() => {
 				{/each}
 			</ul>
 		{:else if searched}
-			<p class="search-empty">没有找到 “{searched}”</p>
+			<p class="search-empty"><span data-i18n-key={I18nKey.noResults}>{i18n(I18nKey.noResults)}</span> “{searched}”</p>
 		{/if}
 	</div>
 </div>

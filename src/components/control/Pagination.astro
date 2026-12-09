@@ -1,4 +1,6 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import type { Page } from "astro";
 import { Icon } from "astro-icon/components";
 
@@ -10,16 +12,16 @@ const { page } = Astro.props;
 ---
 
 {page.lastPage > 1 && (
-	<nav class="pager" aria-label="分页">
+	<nav class="pager" aria-label={i18n(I18nKey.pagination)} data-i18n-key={I18nKey.pagination} data-i18n-attr="aria-label">
 		{page.url.prev ? (
 			<a class="ui-link pager__link" href={page.url.prev} rel="prev">
-				<Icon name="material-symbols:arrow-back-rounded" aria-hidden="true" />较新
+				<Icon name="material-symbols:arrow-back-rounded" aria-hidden="true" /><span data-i18n-key={I18nKey.newer}>{i18n(I18nKey.newer)}</span>
 			</a>
 		) : <span></span>}
 		<span class="pager__count mono">{page.currentPage} / {page.lastPage}</span>
 		{page.url.next ? (
 			<a class="ui-link pager__link" href={page.url.next} rel="next">
-				较早<Icon name="material-symbols:arrow-forward-rounded" aria-hidden="true" />
+				<span data-i18n-key={I18nKey.older}>{i18n(I18nKey.older)}</span><Icon name="material-symbols:arrow-forward-rounded" aria-hidden="true" />
 			</a>
 		) : <span></span>}
 	</nav>

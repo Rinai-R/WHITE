@@ -57,7 +57,7 @@ function readFilter(): Filter {
 	if (tag) return { kind: "tag", value: tag };
 	const category = params.get("category");
 	if (category) return { kind: "category", value: category };
-	if (params.get("uncategorized")) return { kind: "uncategorized" };
+	if (params.has("uncategorized")) return { kind: "uncategorized" };
 	return { kind: "all" };
 }
 
@@ -87,7 +87,7 @@ onMount(() => {
 
 <div class="archive">
 	<nav class="archive-filters" aria-label={i18n(I18nKey.categories)}>
-		<a class="chip" href={url("/archive/")} aria-current={isActive(filter, "all") ? "true" : undefined}>全部</a>
+		<a class="chip" href={url("/archive/")} aria-current={isActive(filter, "all") ? "true" : undefined}><span data-i18n-key={I18nKey.all}>{i18n(I18nKey.all)}</span></a>
 		{#each categories as c}
 			{#if c.name === uncategorizedLabel}
 				<a class="chip" href={getCategoryUrl(null)} aria-current={isActive(filter, "uncategorized") ? "true" : undefined}>{c.name}<span class="chip__count">{c.count}</span></a>
@@ -105,7 +105,7 @@ onMount(() => {
 		</nav>
 	{/if}
 
-	<p class="archive-count muted">{total} {i18n(total === 1 ? I18nKey.postCount : I18nKey.postsCount)}</p>
+	<p class="archive-count muted">{total} <span data-i18n-key={total === 1 ? I18nKey.postCount : I18nKey.postsCount}>{i18n(total === 1 ? I18nKey.postCount : I18nKey.postsCount)}</span></p>
 
 	{#each groups as group (group.year)}
 		<section class="archive-year">
@@ -122,7 +122,7 @@ onMount(() => {
 			</ol>
 		</section>
 	{:else}
-		<p class="muted">这里还没有文章。</p>
+		<p class="muted" data-i18n-key={I18nKey.noPosts}>{i18n(I18nKey.noPosts)}</p>
 	{/each}
 </div>
 

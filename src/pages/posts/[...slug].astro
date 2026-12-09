@@ -3,6 +3,8 @@ import path from "node:path";
 import License from "@components/misc/License.astro";
 import Markdown from "@components/misc/Markdown.astro";
 import TOC from "@components/widget/TOC.astro";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import Layout from "@layouts/Layout.astro";
 import { getSortedPosts } from "@utils/content-utils";
 import { getDir, getPostUrlBySlug } from "@utils/url-utils";
@@ -69,16 +71,16 @@ const jsonLd = {
 				{licenseConfig.enable && <License title={entry.data.title} pubDate={entry.data.published} />}
 
 				{(entry.data.nextSlug || entry.data.prevSlug) && (
-					<nav class="post-nav" aria-label="相邻文章">
+					<nav class="post-nav" aria-label={i18n(I18nKey.adjacentPosts)} data-i18n-key={I18nKey.adjacentPosts} data-i18n-attr="aria-label">
 						{entry.data.nextSlug ? (
 							<a href={getPostUrlBySlug(entry.data.nextSlug)} class="post-nav__link" rel="next">
-								<span class="eyebrow">较新</span>
+								<span class="eyebrow" data-i18n-key={I18nKey.newer}>{i18n(I18nKey.newer)}</span>
 								<span class="post-nav__title">{entry.data.nextTitle}</span>
 							</a>
 						) : <span></span>}
 						{entry.data.prevSlug ? (
 							<a href={getPostUrlBySlug(entry.data.prevSlug)} class="post-nav__link post-nav__link--prev" rel="prev">
-								<span class="eyebrow">较早</span>
+								<span class="eyebrow" data-i18n-key={I18nKey.older}>{i18n(I18nKey.older)}</span>
 								<span class="post-nav__title">{entry.data.prevTitle}</span>
 							</a>
 						) : <span></span>}

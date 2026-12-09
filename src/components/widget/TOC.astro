@@ -1,4 +1,6 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import type { MarkdownHeading } from "astro";
 import { siteConfig } from "../../config";
 
@@ -18,8 +20,8 @@ const items = headings
 ---
 
 {items.length > 1 && (
-	<nav class="toc" aria-label="目录">
-		<p class="section-title">目录</p>
+	<nav class="toc" aria-label={i18n(I18nKey.toc)} data-i18n-key={I18nKey.toc} data-i18n-attr="aria-label">
+		<p class="section-title" data-i18n-key={I18nKey.toc}>{i18n(I18nKey.toc)}</p>
 		<ol>
 			{items.map((h) => (
 				<li style={`--level: ${h.level}`}>

@@ -146,15 +146,21 @@ html.theme-switching * {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 2.5rem;
-	height: 2.5rem;
+	width: min(2.5rem, 44px);
+	height: min(2.5rem, 44px);
 	border-radius: var(--radius);
 	color: var(--muted);
-	font-size: 1.25rem;
+	font-size: min(1.25rem, 22px);
 	transition:
 		color 150ms ease,
 		background-color 150ms ease,
 		transform 120ms var(--ease-out);
+}
+
+@media (max-width: 359px) {
+	.icon-btn {
+		width: 2.25rem;
+	}
 }
 
 .icon-btn:active {
@@ -288,6 +294,16 @@ html.is-animating .transition-swup-fade {
 	html.is-animating .transition-swup-fade {
 		opacity: 1;
 	}
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
 }
 
 .hide-scrollbar {

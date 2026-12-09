@@ -20,10 +20,10 @@ const showUpdated = updated && updated.getTime() !== published.getTime();
 <div class="post-meta">
 	<p class="post-meta__line">
 		<time datetime={published.toISOString()} class="mono">{formatDateToYYYYMMDD(published)}</time>
-		{showUpdated && <span>更新于 <time datetime={updated.toISOString()} class="mono">{formatDateToYYYYMMDD(updated)}</time></span>}
+		{showUpdated && <span>↻ <time datetime={updated.toISOString()} class="mono">{formatDateToYYYYMMDD(updated)}</time></span>}
 		{category && <a class="ui-link" href={getCategoryUrl(category)}>{category}</a>}
-		{words !== undefined && <span>{words} {i18n(words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}</span>}
-		{minutes !== undefined && <span>{minutes} {i18n(minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}</span>}
+		{words !== undefined && <span>{words} <span data-i18n-key={words === 1 ? I18nKey.wordCount : I18nKey.wordsCount}>{i18n(words === 1 ? I18nKey.wordCount : I18nKey.wordsCount)}</span></span>}
+		{minutes !== undefined && <span>{minutes} <span data-i18n-key={minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount}>{i18n(minutes === 1 ? I18nKey.minuteCount : I18nKey.minutesCount)}</span></span>}
 	</p>
 	{tags.length > 0 && (
 		<p class="post-meta__tags">

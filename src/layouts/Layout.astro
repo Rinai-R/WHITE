@@ -1,6 +1,7 @@
 ---
 import Footer from "@components/Footer.astro";
 import Header from "@components/Header.astro";
+import type I18nKey from "@i18n/i18nKey";
 import { profileConfig, siteConfig } from "@/config";
 import { DARK_MODE, DEFAULT_THEME, SYSTEM_MODE } from "../constants/constants";
 import { defaultFavicons } from "../constants/icon";
@@ -16,12 +17,14 @@ import "../styles/photoswipe.css";
 
 interface Props {
 	title?: string;
+	/** When the title is a UI label, lets the language switch translate the tab title. */
+	titleKey?: I18nKey;
 	description?: string;
 	lang?: string;
 	setOGTypeArticle?: boolean;
 }
 
-const { title, description, setOGTypeArticle } = Astro.props;
+const { title, titleKey, description, setOGTypeArticle } = Astro.props;
 
 const pageTitle = title
 	? `${title} - ${siteConfig.title}`
@@ -72,6 +75,8 @@ const siteLang = (Astro.props.lang || siteConfig.lang).replace("_", "-");
 			const dark = theme === DARK_MODE || (theme === SYSTEM_MODE && matchMedia('(prefers-color-scheme: dark)').matches);
 			document.documentElement.classList.toggle('dark', dark);
 			document.documentElement.dataset.themeMode = theme;
+			// Status bar follows the site theme, not only the OS scheme.
+			for (const m of document.querySelectorAll('meta[name="theme-color"]')) m.content = dark ? '#14161a' : '#fbfbfd';
 		</script>
 
 		<slot name="head"></slot>
@@ -81,6 +86,8 @@ const siteLang = (Astro.props.lang || siteConfig.lang).replace("_", "-");
 	<body>
 		<Header />
 		<main id="swup-container" class="page-main transition-swup-fade">
+			{/* Inside the Swup container so the language switch can retitle the tab after client-side visits. */}
+			{titleKey && <span id="page-title-i18n" hidden data-key={titleKey} data-suffix={` - ${siteConfig.title}`}></span>}
 			<slot />
 		</main>
 		<Footer />

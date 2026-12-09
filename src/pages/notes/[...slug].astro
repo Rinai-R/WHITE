@@ -43,17 +43,17 @@ const jsonLd = {
 <Layout title={displayTitle} description={description} lang={entry.data.lang} setOGTypeArticle={true}>
 	<script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
 	<div class="page">
-		<p class="eyebrow note-back"><a class="ui-link" href={url("/notes/")}>← {i18n(I18nKey.notes)}</a></p>
+		<p class="eyebrow note-back"><a class="ui-link" href={url("/notes/")}>← <span data-i18n-key={I18nKey.notes}>{i18n(I18nKey.notes)}</span></a></p>
 		<span data-pagefind-meta="title" hidden>{displayTitle}</span>
-		<NoteList notes={[entry]} />
+		<NoteList notes={[entry]} standalone />
 
 		{(entry.data.nextSlug || entry.data.prevSlug) && (
-			<nav class="note-nav" aria-label="相邻日记">
+			<nav class="note-nav" aria-label={i18n(I18nKey.adjacentNotes)} data-i18n-key={I18nKey.adjacentNotes} data-i18n-attr="aria-label">
 				{entry.data.nextSlug ? (
-					<a class="ui-link" href={getNoteUrlBySlug(entry.data.nextSlug)} rel="next">← {entry.data.nextTitle || "较新"}</a>
+					<a class="ui-link" href={getNoteUrlBySlug(entry.data.nextSlug)} rel="next">← {entry.data.nextTitle || <span data-i18n-key={I18nKey.newer}>{i18n(I18nKey.newer)}</span>}</a>
 				) : <span></span>}
 				{entry.data.prevSlug ? (
-					<a class="ui-link" href={getNoteUrlBySlug(entry.data.prevSlug)} rel="prev">{entry.data.prevTitle || "较早"} →</a>
+					<a class="ui-link" href={getNoteUrlBySlug(entry.data.prevSlug)} rel="prev">{entry.data.prevTitle || <span data-i18n-key={I18nKey.older}>{i18n(I18nKey.older)}</span>} →</a>
 				) : <span></span>}
 			</nav>
 		)}

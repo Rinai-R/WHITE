@@ -10,13 +10,8 @@ export const ja: Translation = {
 
 	[Key.tags]: "タグ",
 	[Key.categories]: "カテゴリ",
-	[Key.recentPosts]: "最近の投稿",
 
-	[Key.comments]: "コメント",
-
-	[Key.untitled]: "タイトルなし",
 	[Key.uncategorized]: "カテゴリなし",
-	[Key.noTags]: "タグなし",
 	[Key.pinned]: "固定",
 
 	[Key.wordCount]: "文字",
@@ -26,18 +21,11 @@ export const ja: Translation = {
 	[Key.postCount]: "件の投稿",
 	[Key.postsCount]: "件の投稿",
 	[Key.friends]: "友達",
-	[Key.themeColor]: "テーマカラー",
 
 	[Key.lightMode]: "ライト",
 	[Key.darkMode]: "ダーク",
 	[Key.systemMode]: "システム",
 
-	[Key.more]: "もっと",
-
-	[Key.author]: "作者",
-	[Key.publishedAt]: "公開日",
-	[Key.license]: "ライセンス",
-	[Key.musicBox]: "ミュージックボックス",
 	[Key.musicPlayer]: "ミュージックボックス",
 	[Key.musicBoxPlay]: "再生",
 	[Key.musicBoxPause]: "一時停止",
@@ -48,9 +36,19 @@ export const ja: Translation = {
 	[Key.musicBoxVolume]: "音量",
 	[Key.musicBoxMute]: "ミュート",
 	[Key.musicBoxUnmute]: "ミュート解除",
-	[Key.musicBoxShuffle]: "シャッフル",
-	[Key.musicBoxRepeat]: "リピート",
-	[Key.musicBoxRepeatOne]: "1曲リピート",
 	[Key.musicBoxProgress]: "進捗",
-	[Key.musicBoxCover]: "カバー",
+	[Key.posts]: "記事",
+	[Key.newer]: "新しい",
+	[Key.older]: "古い",
+	[Key.all]: "すべて",
+	[Key.toc]: "目次",
+	[Key.noResults]: "見つかりません",
+	[Key.noPosts]: "まだ記事がありません。",
+	[Key.mainNav]: "メインナビゲーション",
+	[Key.menu]: "メニュー",
+	[Key.pagination]: "ページ送り",
+	[Key.aboutMe]: "自己紹介",
+	[Key.adjacentPosts]: "前後の記事",
+	[Key.adjacentNotes]: "前後のメモ",
+	[Key.licensedUnder]: "ライセンス",
 };
