@@ -173,7 +173,7 @@ html.theme-switching * {
 	}
 }
 
-/* Popover panel anchored to a header button. Opens from the trigger's corner. */
+/* Popover panel anchored to a button. Opens from the trigger's corner. */
 .popover {
 	position: absolute;
 	top: calc(100% + 0.5rem);
@@ -198,6 +198,13 @@ html.theme-switching * {
 		opacity 120ms var(--ease-out),
 		transform 120ms var(--ease-out),
 		visibility 0s 120ms;
+}
+
+/* Footer triggers sit at the bottom of the page: open upwards, grow from the bottom corner. */
+.popover--up {
+	top: auto;
+	bottom: calc(100% + 0.5rem);
+	transform-origin: bottom right;
 }
 
 .tag {
