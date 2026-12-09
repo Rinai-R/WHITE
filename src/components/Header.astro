@@ -102,11 +102,12 @@ const isCurrent = (link: NavBarLink) =>
 			gap: min(0.5rem, 8px);
 		}
 
-		.site-header__actions :global(.relative) {
+		/* The language list is short: it stays a menu under its own button. */
+		.site-header__actions :global(.relative:not(:has(.lang__panel))) {
 			position: static;
 		}
 
-		.site-header :global(.popover) {
+		.site-header :global(.popover:not(.lang__panel)) {
 			left: var(--page-pad);
 			right: var(--page-pad);
 			width: auto !important;
