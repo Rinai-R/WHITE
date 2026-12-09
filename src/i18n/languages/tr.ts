@@ -10,13 +10,8 @@ export const tr: Translation = {
 
 	[Key.tags]: "Taglar",
 	[Key.categories]: "Katagoriler",
-	[Key.recentPosts]: "Son Paylaşımlar",
 
-	[Key.comments]: "Yorumlar",
-
-	[Key.untitled]: "Başlıksız",
 	[Key.uncategorized]: "Katagorisiz",
-	[Key.noTags]: "Tag Bulunamadı",
 	[Key.pinned]: "Sabitlendi",
 
 	[Key.wordCount]: "kelime",
@@ -26,18 +21,11 @@ export const tr: Translation = {
 	[Key.postCount]: "gönderi",
 	[Key.postsCount]: "gönderiler",
 	[Key.friends]: "Arkadaşlar",
-	[Key.themeColor]: "Tema Rengi",
 
 	[Key.lightMode]: "Aydınlık",
 	[Key.darkMode]: "Koyu",
 	[Key.systemMode]: "Sistem",
 
-	[Key.more]: "Daha Fazla",
-
-	[Key.author]: "Yazar",
-	[Key.publishedAt]: "Yayınlanma:",
-	[Key.license]: "Lisans",
-	[Key.musicBox]: "Music Box",
 	[Key.musicPlayer]: "Music Box",
 	[Key.musicBoxPlay]: "Oynat",
 	[Key.musicBoxPause]: "Duraklat",
@@ -48,9 +36,19 @@ export const tr: Translation = {
 	[Key.musicBoxVolume]: "Ses Düzeyi",
 	[Key.musicBoxMute]: "Sessize Al",
 	[Key.musicBoxUnmute]: "Sesi Aç",
-	[Key.musicBoxShuffle]: "Karıştır",
-	[Key.musicBoxRepeat]: "Tekrarla",
-	[Key.musicBoxRepeatOne]: "Birini Tekrarla",
 	[Key.musicBoxProgress]: "İlerleme",
-	[Key.musicBoxCover]: "Kapak",
+	[Key.posts]: "Yazılar",
+	[Key.newer]: "Daha yeni",
+	[Key.older]: "Daha eski",
+	[Key.all]: "Tümü",
+	[Key.toc]: "İçindekiler",
+	[Key.noResults]: "Sonuç yok",
+	[Key.noPosts]: "Henüz yazı yok.",
+	[Key.mainNav]: "Ana gezinme",
+	[Key.menu]: "Menü",
+	[Key.pagination]: "Sayfalama",
+	[Key.aboutMe]: "Hakkımda",
+	[Key.adjacentPosts]: "Komşu yazılar",
+	[Key.adjacentNotes]: "Komşu notlar",
+	[Key.licensedUnder]: "Lisans",
 };

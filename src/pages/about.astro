@@ -13,7 +13,7 @@ if (!aboutPost) {
 
 const { Content } = await render(aboutPost);
 ---
-<Layout title={i18n(I18nKey.about)} description={i18n(I18nKey.about)}>
+<Layout title={i18n(I18nKey.about)} titleKey={I18nKey.about} description={i18n(I18nKey.about)}>
 	<div class="page">
 		<Markdown>
 			<Content />

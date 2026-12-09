@@ -6,6 +6,8 @@ import ImageWrapper from "../components/misc/ImageWrapper.astro";
 import PostList from "../components/PostList.astro";
 import { profileConfig, siteConfig } from "../config";
 import { PAGE_SIZE } from "../constants/constants";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
 import Layout from "../layouts/Layout.astro";
 import { getSortedPosts } from "../utils/content-utils";
 import { url } from "../utils/url-utils";
@@ -19,12 +21,12 @@ const { page } = Astro.props;
 const isFirst = page.currentPage === 1;
 ---
 
-<Layout title={isFirst ? undefined : `第 ${page.currentPage} 页`}>
+<Layout title={isFirst ? undefined : `${page.currentPage} / ${page.lastPage}`}>
 	<div class="page">
 		{isFirst && (
 			<section class="intro">
 				{profileConfig.avatar && (
-					<a href={url("/about/")} class="intro__avatar" aria-label="关于我">
+					<a href={url("/about/")} class="intro__avatar" aria-label={i18n(I18nKey.aboutMe)} data-i18n-key={I18nKey.aboutMe} data-i18n-attr="aria-label">
 						<ImageWrapper src={profileConfig.avatar} alt="" widths={[112, 168]} sizes="3.5rem" priority />
 					</a>
 				)}
@@ -42,7 +44,11 @@ const isFirst = page.currentPage === 1;
 			</section>
 		)}
 
-		<h2 class="section-title">{isFirst ? "文章" : `${siteConfig.title} · 第 ${page.currentPage} 页`}</h2>
+		{isFirst ? (
+			<h2 class="section-title" data-i18n-key={I18nKey.posts}>{i18n(I18nKey.posts)}</h2>
+		) : (
+			<h1 class="section-title">{siteConfig.title} · {page.currentPage} / {page.lastPage}</h1>
+		)}
 		<PostList posts={page.data} />
 		<Pagination page={page} />
 	</div>

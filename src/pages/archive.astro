@@ -17,9 +17,9 @@ const categories = (await getCategoryList()).map(({ name, count }) => ({
 const tags = (await getTagList()).map(({ name, count }) => ({ name, count }));
 ---
 
-<Layout title={i18n(I18nKey.archive)}>
+<Layout title={i18n(I18nKey.archive)} titleKey={I18nKey.archive}>
 	<div class="page">
-		<h1 class="page-title archive-title">{i18n(I18nKey.archive)}</h1>
+		<h1 class="page-title archive-title" data-i18n-key={I18nKey.archive}>{i18n(I18nKey.archive)}</h1>
 		<ArchivePanel sortedPosts={sortedPostsList} categories={categories} tags={tags} client:load />
 	</div>
 </Layout>

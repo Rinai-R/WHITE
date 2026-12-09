@@ -27,7 +27,7 @@ const isCurrent = (link: NavBarLink) =>
 	<div class="page site-header__inner">
 		<a href={url("/")} class="site-header__brand">{siteConfig.title}</a>
 
-		<nav class="site-header__nav" aria-label="主导航">
+		<nav class="site-header__nav" aria-label={i18n(I18nKey.mainNav)} data-i18n-key={I18nKey.mainNav} data-i18n-attr="aria-label">
 			{links.map((link) => (
 				<a
 					href={link.external ? link.url : url(link.url)}
@@ -45,7 +45,7 @@ const isCurrent = (link: NavBarLink) =>
 			<Search client:only="svelte" />
 			{musicPlayerConfig.enable && (
 				<div class="relative">
-					<button class="icon-btn" aria-label={i18n(I18nKey.musicPlayer)} aria-expanded="false"
+					<button class="icon-btn" aria-label={i18n(I18nKey.musicPlayer)} data-i18n-key={I18nKey.musicPlayer} data-i18n-attr="aria-label" aria-expanded="false"
 						aria-controls="music-panel" data-popover-trigger="music-panel">
 						<Icon name="material-symbols:music-note-rounded" />
 					</button>
@@ -56,11 +56,11 @@ const isCurrent = (link: NavBarLink) =>
 			)}
 			<ThemeToggle />
 			<div class="relative site-header__menu">
-				<button class="icon-btn" aria-label="菜单" aria-expanded="false"
+				<button class="icon-btn" aria-label={i18n(I18nKey.menu)} data-i18n-key={I18nKey.menu} data-i18n-attr="aria-label" aria-expanded="false"
 					aria-controls="nav-panel" data-popover-trigger="nav-panel">
 					<Icon name="material-symbols:menu-rounded" />
 				</button>
-				<nav id="nav-panel" class="popover nav-panel" data-state="closed" aria-label="主导航">
+				<nav id="nav-panel" class="popover nav-panel" data-state="closed" aria-label={i18n(I18nKey.mainNav)} data-i18n-key={I18nKey.mainNav} data-i18n-attr="aria-label">
 					{links.map((link) => (
 						<a
 							href={link.external ? link.url : url(link.url)}
@@ -83,16 +83,18 @@ const isCurrent = (link: NavBarLink) =>
 		padding-top: max(1rem, env(safe-area-inset-top));
 	}
 
+	/* Gap capped in px so enlarged text does not push the buttons off-screen. */
 	.site-header__inner {
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: 1.5rem;
+		gap: min(1.25rem, 20px);
 		min-height: 3.5rem;
 	}
 
 	/* Narrow screens: panels span the header instead of hanging off their button. */
-	@media (max-width: 767px) {
+	/* Breakpoints in em so they move with the reader's font size. */
+	@media (max-width: 47.99em) {
 		.site-header__actions :global(.relative) {
 			position: static;
 		}
@@ -101,6 +103,8 @@ const isCurrent = (link: NavBarLink) =>
 			left: var(--page-pad);
 			right: var(--page-pad);
 			width: auto !important;
+			min-width: 0;
+			overflow-x: hidden;
 		}
 	}
 	.site-header__brand {
@@ -110,12 +114,14 @@ const isCurrent = (link: NavBarLink) =>
 		white-space: nowrap;
 		overflow: hidden;
 		text-overflow: ellipsis;
-		min-width: 0;
+		flex: 1 1 0;
+		/* Truncates with an ellipsis but never collapses to nothing. */
+		min-width: min(7.5rem, 25vw);
 	}
 
 	.site-header__nav {
 		display: none;
-		gap: 1.25rem;
+		gap: 0.875rem;
 		font-size: 0.9375rem;
 		margin-left: auto;
 		white-space: nowrap;
@@ -130,16 +136,18 @@ const isCurrent = (link: NavBarLink) =>
 		flex-shrink: 0;
 	}
 
-	@media (min-width: 768px) {
-		.site-header__nav {
+	/* Inline nav only when it fits; .is-compact is set by the script below when the
+	   labels (longer in some languages, larger with enlarged text) would overflow. */
+	@media (min-width: 48em) {
+		.site-header__inner:not(.is-compact) .site-header__nav {
 			display: flex;
 		}
 
-		.site-header__actions {
-			margin-left: 0.5rem;
+		.site-header__inner:not(.is-compact) .site-header__brand {
+			flex: 0 1 auto;
 		}
 
-		.site-header__menu {
+		.site-header__inner:not(.is-compact) .site-header__menu {
 			display: none;
 		}
 	}
@@ -179,6 +187,7 @@ const isCurrent = (link: NavBarLink) =>
 </style>
 
 <script>
+import { LANGUAGE_CHANGE_EVENT } from "@i18n/translation";
 import { onSwupReady } from "../utils/swup";
 
 // One controller for every header popover (nav menu, music, search): toggle on the
@@ -210,6 +219,16 @@ document.addEventListener("click", (event) => {
 	if (!target.closest(".popover") || target.closest(".popover a[href]")) closeAll();
 });
 
+// Keyboard users Tab out of a panel: close it so it never covers the focused element.
+document.addEventListener("focusin", (event) => {
+	const target = event.target as Element;
+	for (const t of document.querySelectorAll("[data-popover-trigger][aria-expanded='true']")) {
+		const panel = document.getElementById(t.getAttribute("data-popover-trigger") || "");
+		if (t.contains(target) || panel?.contains(target)) continue;
+		setOpen(t, false);
+	}
+});
+
 document.addEventListener("keydown", (event) => {
 	if (event.key !== "Escape") return;
 	const open = document.querySelector("[data-popover-trigger][aria-expanded='true']");
@@ -218,6 +237,24 @@ document.addEventListener("keydown", (event) => {
 		(open as HTMLElement).focus();
 	}
 });
+
+// Collapse the inline nav into the menu when it does not fit (language, text size).
+const inner = document.querySelector<HTMLElement>(".site-header__inner");
+const brand = document.querySelector<HTMLElement>(".site-header__brand");
+function fitNav() {
+	if (!inner || !brand) return;
+	inner.classList.remove("is-compact");
+	const overflows = inner.scrollWidth > inner.clientWidth || brand.scrollWidth > brand.clientWidth;
+	inner.classList.toggle("is-compact", overflows);
+}
+if (inner) {
+	new ResizeObserver(fitNav).observe(inner);
+	window.addEventListener(LANGUAGE_CHANGE_EVENT, () => requestAnimationFrame(fitNav));
+	document.fonts.ready.then(fitNav);
+	// Labels may be translated after this script runs (stored UI language).
+	const nav = inner.querySelector(".site-header__nav");
+	if (nav) new MutationObserver(() => requestAnimationFrame(fitNav)).observe(nav, { characterData: true, childList: true, subtree: true });
+}
 
 // The header lives outside the Swup container, so refresh the current-page marker.
 function markCurrent() {

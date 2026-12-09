@@ -228,6 +228,12 @@
 	opacity: 1;
 }
 
+/* `all: initial` above also wipes the global focus ring. */
+.custom-md .copy-btn:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
 @media (hover: none) {
 	.custom-md .copy-btn {
 		opacity: 1;

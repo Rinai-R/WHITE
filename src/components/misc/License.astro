@@ -1,4 +1,6 @@
 ---
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import { licenseConfig, profileConfig } from "../../config";
 
 interface Props {
@@ -13,7 +15,7 @@ const postUrl = decodeURIComponent(Astro.url.toString());
 	<p class="license__title">{title}</p>
 	<p class="license__url"><a class="ui-link" href={postUrl}>{postUrl}</a></p>
 	<p class="license__terms">
-		{profileConfig.name} · 以 <a class="ui-link" href={licenseConfig.url} target="_blank" rel="license noopener">{licenseConfig.name}</a> 协议授权
+		{profileConfig.name} · <span data-i18n-key={I18nKey.licensedUnder}>{i18n(I18nKey.licensedUnder)}</span> <a class="ui-link" href={licenseConfig.url} target="_blank" rel="license noopener">{licenseConfig.name}</a>
 	</p>
 </aside>
 

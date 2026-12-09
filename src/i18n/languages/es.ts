@@ -10,13 +10,8 @@ export const es: Translation = {
 
 	[Key.tags]: "Etiquetas",
 	[Key.categories]: "Categorías",
-	[Key.recentPosts]: "Publicaciones recientes",
 
-	[Key.comments]: "Comentarios",
-
-	[Key.untitled]: "Sin título",
 	[Key.uncategorized]: "Sin categoría",
-	[Key.noTags]: "Sin etiquetas",
 	[Key.pinned]: "Fijado",
 
 	[Key.wordCount]: "palabra",
@@ -26,18 +21,11 @@ export const es: Translation = {
 	[Key.postCount]: "publicación",
 	[Key.postsCount]: "publicaciones",
 	[Key.friends]: "Amigos",
-	[Key.themeColor]: "Color del tema",
 
 	[Key.lightMode]: "Claro",
 	[Key.darkMode]: "Oscuro",
 	[Key.systemMode]: "Sistema",
 
-	[Key.more]: "Más",
-
-	[Key.author]: "Autor",
-	[Key.publishedAt]: "Publicado el",
-	[Key.license]: "Licencia",
-	[Key.musicBox]: "Music Box",
 	[Key.musicPlayer]: "Music Box",
 	[Key.musicBoxPlay]: "Reproducir",
 	[Key.musicBoxPause]: "Pausar",
@@ -48,9 +36,19 @@ export const es: Translation = {
 	[Key.musicBoxVolume]: "Volumen",
 	[Key.musicBoxMute]: "Silenciar",
 	[Key.musicBoxUnmute]: "Activar sonido",
-	[Key.musicBoxShuffle]: "Aleatorio",
-	[Key.musicBoxRepeat]: "Repetir",
-	[Key.musicBoxRepeatOne]: "Repetir uno",
 	[Key.musicBoxProgress]: "Progreso",
-	[Key.musicBoxCover]: "Portada",
+	[Key.posts]: "Artículos",
+	[Key.newer]: "Más recientes",
+	[Key.older]: "Anteriores",
+	[Key.all]: "Todo",
+	[Key.toc]: "Contenido",
+	[Key.noResults]: "Sin resultados para",
+	[Key.noPosts]: "Aún no hay artículos.",
+	[Key.mainNav]: "Navegación principal",
+	[Key.menu]: "Menú",
+	[Key.pagination]: "Paginación",
+	[Key.aboutMe]: "Sobre mí",
+	[Key.adjacentPosts]: "Artículos contiguos",
+	[Key.adjacentNotes]: "Notas contiguas",
+	[Key.licensedUnder]: "Licencia",
 };

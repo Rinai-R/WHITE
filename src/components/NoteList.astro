@@ -11,7 +11,11 @@ import { Icon } from "astro-icon/components";
 
 interface Props {
 	notes: CollectionEntry<"notes">[];
+	/** Single-note pages pass true: the note title (or its date) becomes the page h1. */
+	standalone?: boolean;
 }
+
+const { standalone = false } = Astro.props;
 
 const notes = await Promise.all(
 	Astro.props.notes.map(async (entry) => ({
@@ -34,7 +38,11 @@ const notes = await Promise.all(
 					{mood && <span>{mood}</span>}
 					{location && <span class="note__location"><Icon name="material-symbols:location-on-outline-rounded" aria-hidden="true" />{location}</span>}
 				</header>
-				{title && <h2 class="note__title"><a href={getNoteUrlBySlug(entry.slug)}>{title}</a></h2>}
+				{standalone ? (
+					title ? <h1 class="note__title">{title}</h1> : <h1 class="sr-only">{formatDateToYYYYMMDD(published)}</h1>
+				) : (
+					title && <h2 class="note__title"><a href={getNoteUrlBySlug(entry.slug)}>{title}</a></h2>
+				)}
 				<Markdown class="note__body">
 					<Content />
 				</Markdown>

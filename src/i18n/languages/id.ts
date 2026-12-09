@@ -10,13 +10,8 @@ export const id: Translation = {
 
 	[Key.tags]: "Tag",
 	[Key.categories]: "Kategori",
-	[Key.recentPosts]: "Postingan Terbaru",
 
-	[Key.comments]: "Komentar",
-
-	[Key.untitled]: "Tanpa Judul",
 	[Key.uncategorized]: "Tanpa Kategori",
-	[Key.noTags]: "Tanpa Tag",
 	[Key.pinned]: "Disematkan",
 
 	[Key.wordCount]: "kata",
@@ -26,18 +21,11 @@ export const id: Translation = {
 	[Key.postCount]: "postingan",
 	[Key.postsCount]: "postingan",
 	[Key.friends]: "Tautan Ramah",
-	[Key.themeColor]: "Warna Tema",
 
 	[Key.lightMode]: "Terang",
 	[Key.darkMode]: "Gelap",
 	[Key.systemMode]: "Sistem",
 
-	[Key.more]: "Lainnya",
-
-	[Key.author]: "Penulis",
-	[Key.publishedAt]: "Diterbitkan pada",
-	[Key.license]: "Lisensi",
-	[Key.musicBox]: "Music Box",
 	[Key.musicPlayer]: "Music Box",
 	[Key.musicBoxPlay]: "Putar",
 	[Key.musicBoxPause]: "Jeda",
@@ -48,9 +36,19 @@ export const id: Translation = {
 	[Key.musicBoxVolume]: "Volume",
 	[Key.musicBoxMute]: "Bungkam",
 	[Key.musicBoxUnmute]: "Buka Suara",
-	[Key.musicBoxShuffle]: "Acak",
-	[Key.musicBoxRepeat]: "Ulangi",
-	[Key.musicBoxRepeatOne]: "Ulangi Satu",
 	[Key.musicBoxProgress]: "Kemajuan",
-	[Key.musicBoxCover]: "Sampul",
+	[Key.posts]: "Tulisan",
+	[Key.newer]: "Lebih baru",
+	[Key.older]: "Lebih lama",
+	[Key.all]: "Semua",
+	[Key.toc]: "Daftar isi",
+	[Key.noResults]: "Tidak ditemukan",
+	[Key.noPosts]: "Belum ada tulisan.",
+	[Key.mainNav]: "Navigasi utama",
+	[Key.menu]: "Menu",
+	[Key.pagination]: "Halaman",
+	[Key.aboutMe]: "Tentang saya",
+	[Key.adjacentPosts]: "Tulisan terdekat",
+	[Key.adjacentNotes]: "Catatan terdekat",
+	[Key.licensedUnder]: "Lisensi",
 };

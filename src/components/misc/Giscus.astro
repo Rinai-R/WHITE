@@ -71,14 +71,15 @@ const {
     }
   }
 
-  // 监听DOM变化来检测主题切换
-  const observer = new MutationObserver((mutations) => {
-    mutations.forEach((mutation) => {
-      if (mutation.type === 'attributes' && mutation.attributeName === 'class') {
-        updateGiscusTheme();
-      }
+  // This inline script re-runs on every Swup visit to a post; the theme observer
+  // lives on <html> and must be attached only once per document.
+  if (!window.__giscusThemeObserver) {
+    window.__giscusThemeObserver = new MutationObserver(updateGiscusTheme);
+    window.__giscusThemeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['class']
     });
-  });
+  }
 
   // 页面加载时初始化
   if (document.readyState === 'loading') {
@@ -87,9 +88,4 @@ const {
     loadGiscus();
   }
 
-  // 开始观察主题变化
-  observer.observe(document.documentElement, {
-    attributes: true,
-    attributeFilter: ['class']
-  });
 </script>

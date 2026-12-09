@@ -10,13 +10,8 @@ export const th: Translation = {
 
 	[Key.tags]: "ป้ายกำกับ",
 	[Key.categories]: "หมวดหมู่",
-	[Key.recentPosts]: "โพสต์ล่าสุด",
 
-	[Key.comments]: "ความคิดเห็น",
-
-	[Key.untitled]: "ไม่ได้ตั้งชื่อ",
 	[Key.uncategorized]: "ไม่ได้จัดหมวดหมู่",
-	[Key.noTags]: "ไม่มีป้ายกำกับ",
 	[Key.pinned]: "ปักหมุด",
 
 	[Key.wordCount]: "คำ",
@@ -26,18 +21,11 @@ export const th: Translation = {
 	[Key.postCount]: "โพสต์",
 	[Key.postsCount]: "โพสต์",
 	[Key.friends]: "เพื่อน",
-	[Key.themeColor]: "สีของธีม",
 
 	[Key.lightMode]: "สว่าง",
 	[Key.darkMode]: "มืด",
 	[Key.systemMode]: "ตามระบบ",
 
-	[Key.more]: "ดูเพิ่ม",
-
-	[Key.author]: "ผู้เขียน",
-	[Key.publishedAt]: "เผยแพร่เมื่อ",
-	[Key.license]: "สัญญาอนุญาต",
-	[Key.musicBox]: "Music Box",
 	[Key.musicPlayer]: "Music Box",
 	[Key.musicBoxPlay]: "เล่น",
 	[Key.musicBoxPause]: "หยุดชั่วคราว",
@@ -48,9 +36,19 @@ export const th: Translation = {
 	[Key.musicBoxVolume]: "ระดับเสียง",
 	[Key.musicBoxMute]: "ปิดเสียง",
 	[Key.musicBoxUnmute]: "เปิดเสียง",
-	[Key.musicBoxShuffle]: "สุ่ม",
-	[Key.musicBoxRepeat]: "ทำซ้ำ",
-	[Key.musicBoxRepeatOne]: "ทำซ้ำเพลงเดียว",
 	[Key.musicBoxProgress]: "ความคืบหน้า",
-	[Key.musicBoxCover]: "ปก",
+	[Key.posts]: "บทความ",
+	[Key.newer]: "ใหม่กว่า",
+	[Key.older]: "เก่ากว่า",
+	[Key.all]: "ทั้งหมด",
+	[Key.toc]: "สารบัญ",
+	[Key.noResults]: "ไม่พบ",
+	[Key.noPosts]: "ยังไม่มีบทความ",
+	[Key.mainNav]: "เมนูหลัก",
+	[Key.menu]: "เมนู",
+	[Key.pagination]: "หน้า",
+	[Key.aboutMe]: "เกี่ยวกับฉัน",
+	[Key.adjacentPosts]: "บทความใกล้เคียง",
+	[Key.adjacentNotes]: "บันทึกใกล้เคียง",
+	[Key.licensedUnder]: "สัญญาอนุญาต",
 };

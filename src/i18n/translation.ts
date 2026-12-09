@@ -1,4 +1,5 @@
 import { siteConfig } from "../config";
+import { onSwupReady } from "../utils/swup";
 import type I18nKey from "./i18nKey";
 import { en } from "./languages/en";
 import { es } from "./languages/es";
@@ -71,6 +72,12 @@ function applyTranslationsToDom(scope?: Document | Element | null): void {
 	}
 	const target: Document | Element = scope ?? document;
 	const translations = getTranslation(runtimeLanguage);
+	const titleMarker = document.getElementById("page-title-i18n");
+	const titleKey = titleMarker?.dataset.key as I18nKey | undefined;
+	if (titleKey && translations[titleKey]) {
+		document.title =
+			translations[titleKey] + (titleMarker?.dataset.suffix ?? "");
+	}
 	target.querySelectorAll<HTMLElement>("[data-i18n-key]").forEach((element) => {
 		const keyAttr = element.getAttribute("data-i18n-key") as I18nKey | null;
 		if (!keyAttr) {
@@ -111,12 +118,20 @@ export function setCurrentLanguage(lang: string): void {
 }
 
 if (typeof window !== "undefined") {
-	const apply = () => applyTranslationsToDom();
+	// Swup swaps in server-rendered (default-language) markup and <head>: re-apply after every visit.
+	const apply = () => {
+		document.documentElement.setAttribute(
+			"lang",
+			runtimeLanguage.replace("_", "-"),
+		);
+		applyTranslationsToDom();
+	};
 	if (document.readyState === "loading") {
 		document.addEventListener("DOMContentLoaded", apply, { once: true });
 	} else {
 		apply();
 	}
+	onSwupReady(() => window.swup.hooks.on("page:view", apply));
 }
 
 export function i18n(key: I18nKey): string {

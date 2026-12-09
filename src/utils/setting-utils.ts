@@ -16,6 +16,12 @@ export function applyThemeToDocument(theme: LIGHT_DARK_MODE) {
 	const root = document.documentElement;
 	root.classList.toggle("dark", dark);
 	root.dataset.themeMode = theme;
+	// Status bar follows the site theme, not only the OS scheme.
+	for (const meta of document.querySelectorAll<HTMLMetaElement>(
+		'meta[name="theme-color"]',
+	)) {
+		meta.content = dark ? "#14161a" : "#fbfbfd";
+	}
 }
 
 /** Applies a user-chosen theme with a short colour cross-fade (no flash of full brightness). */
