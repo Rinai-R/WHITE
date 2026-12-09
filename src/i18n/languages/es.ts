@@ -50,5 +50,8 @@ export const es: Translation = {
 	[Key.aboutMe]: "Sobre mí",
 	[Key.adjacentPosts]: "Artículos contiguos",
 	[Key.adjacentNotes]: "Notas contiguas",
-	[Key.licensedUnder]: "Licencia",
+	[Key.licensedUnder]: "Con licencia",
+	[Key.language]: "Idioma",
+	[Key.licenseSuffix]: "",
+	[Key.updatedOn]: "Actualizado",
 };

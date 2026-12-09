@@ -50,5 +50,8 @@ export const id: Translation = {
 	[Key.aboutMe]: "Tentang saya",
 	[Key.adjacentPosts]: "Tulisan terdekat",
 	[Key.adjacentNotes]: "Catatan terdekat",
-	[Key.licensedUnder]: "Lisensi",
+	[Key.licensedUnder]: "Dilisensikan di bawah",
+	[Key.language]: "Bahasa",
+	[Key.licenseSuffix]: "",
+	[Key.updatedOn]: "Diperbarui",
 };

@@ -15,7 +15,7 @@ const postUrl = decodeURIComponent(Astro.url.toString());
 	<p class="license__title">{title}</p>
 	<p class="license__url"><a class="ui-link" href={postUrl}>{postUrl}</a></p>
 	<p class="license__terms">
-		{profileConfig.name} · <span data-i18n-key={I18nKey.licensedUnder}>{i18n(I18nKey.licensedUnder)}</span> <a class="ui-link" href={licenseConfig.url} target="_blank" rel="license noopener">{licenseConfig.name}</a>
+		{profileConfig.name} · <span data-i18n-key={I18nKey.licensedUnder}>{i18n(I18nKey.licensedUnder)}</span> <a class="ui-link" href={licenseConfig.url} target="_blank" rel="license noopener">{licenseConfig.name}</a> <span data-i18n-key={I18nKey.licenseSuffix}>{i18n(I18nKey.licenseSuffix)}</span>
 	</p>
 </aside>
 

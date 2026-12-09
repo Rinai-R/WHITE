@@ -50,5 +50,8 @@ export const zh_CN: Translation = {
 	[Key.aboutMe]: "关于我",
 	[Key.adjacentPosts]: "相邻文章",
 	[Key.adjacentNotes]: "相邻日记",
-	[Key.licensedUnder]: "授权协议",
+	[Key.licensedUnder]: "以",
+	[Key.language]: "语言",
+	[Key.licenseSuffix]: "协议授权",
+	[Key.updatedOn]: "更新于",
 };

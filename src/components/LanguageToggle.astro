@@ -1,0 +1,137 @@
+---
+import { Icon } from "astro-icon/components";
+import { siteConfig } from "../config";
+import I18nKey from "../i18n/i18nKey";
+import { i18n } from "../i18n/translation";
+
+// UI-chrome language (labels such as "搜索"); post content is not translated.
+const languages = [
+	{ code: "zh_CN", label: "简体中文" },
+	{ code: "zh_TW", label: "繁體中文" },
+	{ code: "en", label: "English" },
+	{ code: "ja", label: "日本語" },
+	{ code: "ko", label: "한국어" },
+	{ code: "th", label: "ไทย" },
+	{ code: "vi", label: "Tiếng Việt" },
+	{ code: "tr", label: "Türkçe" },
+	{ code: "es", label: "Español" },
+	{ code: "id", label: "Bahasa Indonesia" },
+];
+const initial =
+	languages.find((l) => l.code === siteConfig.lang) ?? languages[0];
+---
+
+<div class="relative">
+	<button type="button" class="icon-btn" aria-label={i18n(I18nKey.language)}
+		data-i18n-key={I18nKey.language} data-i18n-attr="aria-label" aria-haspopup="true"
+		aria-expanded="false" aria-controls="lang-panel" data-popover-trigger="lang-panel">
+		<Icon name="material-symbols:translate-rounded" aria-hidden="true" />
+	</button>
+	<div id="lang-panel" class="popover lang__panel" data-state="closed" role="group" aria-label={i18n(I18nKey.language)}
+		data-i18n-key={I18nKey.language} data-i18n-attr="aria-label">
+		{languages.map((l) => (
+			<button type="button" class="lang__option" data-lang={l.code}
+				lang={l.code.replace("_", "-")} aria-pressed={l.code === initial.code ? "true" : "false"}>
+				<span>{l.label}</span>
+				<Icon name="material-symbols:check-rounded" class="lang__check" aria-hidden="true" />
+			</button>
+		))}
+	</div>
+</div>
+
+<style>
+	.lang__panel {
+		display: flex;
+		flex-direction: column;
+		/* Enlarged text: never wider than the page column. */
+		min-width: min(12rem, calc(100vw - 2 * var(--page-pad)));
+		max-width: calc(100vw - 2 * var(--page-pad));
+		max-height: min(28rem, 70dvh);
+		overflow-y: auto;
+		overscroll-behavior: contain;
+		padding: 0.375rem;
+	}
+
+	.lang__option {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		min-height: 2.5rem;
+		padding-inline: 0.75rem;
+		border-radius: var(--radius);
+		font-size: 0.875rem;
+		color: var(--fg-soft);
+		text-align: left;
+		white-space: nowrap;
+		transition: background-color 150ms ease, color 150ms ease;
+	}
+
+	.lang__option :global(.lang__check) {
+		font-size: 1rem;
+		visibility: hidden;
+	}
+
+	.lang__option[aria-pressed="true"] {
+		color: var(--accent);
+	}
+
+	.lang__option[aria-pressed="true"] :global(.lang__check) {
+		visibility: visible;
+	}
+
+	.lang__option:active {
+		background: var(--surface);
+	}
+
+	@media (hover: hover) and (pointer: fine) {
+		.lang__option:hover {
+			background: var(--surface);
+		}
+	}
+</style>
+
+<script>
+import { getCurrentLanguage, setCurrentLanguage } from "@i18n/translation";
+
+const trigger = document.querySelector<HTMLButtonElement>("[data-popover-trigger=lang-panel]");
+const panel = document.getElementById("lang-panel");
+const options = [...document.querySelectorAll<HTMLButtonElement>(".lang__option")];
+
+function render(code: string) {
+	for (const o of options) o.setAttribute("aria-pressed", String(o.dataset.lang === code));
+}
+
+render(getCurrentLanguage());
+
+// The menu hangs from its button's right edge; with enlarged text it can be wider than the
+// room to the left. Shift it right and cap its width so it stays inside the page padding.
+function place() {
+	if (!panel || panel.dataset.state !== "open") return;
+	const row = panel.closest(".site-header__inner")?.getBoundingClientRect();
+	if (!row) return;
+	panel.style.right = "";
+	// Layout sizes, not the rect: the panel is mid scale-in when this runs.
+	const anchor = panel.offsetParent?.getBoundingClientRect();
+	if (!anchor) return;
+	const left = anchor.right - panel.offsetWidth;
+	if (left < row.left) panel.style.right = `${left - row.left}px`;
+}
+if (panel) {
+	new MutationObserver(place).observe(panel, { attributes: true, attributeFilter: ["data-state"] });
+	window.addEventListener("resize", place);
+}
+
+for (const o of options) {
+	o.addEventListener("click", () => {
+		const code = o.dataset.lang;
+		if (!code) return;
+		setCurrentLanguage(code);
+		render(code);
+		// The shared popover controller (Header) handles toggle/outside/Escape; close after a choice.
+		trigger?.setAttribute("aria-expanded", "false");
+		if (panel) panel.dataset.state = "closed";
+		trigger?.focus();
+	});
+}
+</script>

@@ -58,6 +58,8 @@ const isFirst = page.currentPage === 1;
 	.intro {
 		display: flex;
 		align-items: flex-start;
+		/* Enlarged text on a narrow phone: the text drops below the avatar instead of overflowing. */
+		flex-wrap: wrap;
 		gap: 1rem;
 		margin-bottom: 3rem;
 	}
@@ -81,6 +83,7 @@ const isFirst = page.currentPage === 1;
 	}
 
 	.intro__text {
+		flex: 1 1 10rem;
 		min-width: 0;
 	}
 

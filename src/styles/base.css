@@ -157,9 +157,10 @@ html.theme-switching * {
 		transform 120ms var(--ease-out);
 }
 
-@media (max-width: 359px) {
+/* Phones: five header buttons plus the site title share one row. */
+@media (max-width: 24.99em) {
 	.icon-btn {
-		width: 2.25rem;
+		width: min(2.25rem, 36px);
 	}
 }
 
@@ -179,7 +180,7 @@ html.theme-switching * {
 	}
 }
 
-/* Popover panel anchored to a button. Opens from the trigger's corner. */
+/* Popover panel anchored to a header button. Opens from the trigger's corner. */
 .popover {
 	position: absolute;
 	top: calc(100% + 0.5rem);
@@ -204,13 +205,6 @@ html.theme-switching * {
 		opacity 120ms var(--ease-out),
 		transform 120ms var(--ease-out),
 		visibility 0s 120ms;
-}
-
-/* Footer triggers sit at the bottom of the page: open upwards, grow from the bottom corner. */
-.popover--up {
-	top: auto;
-	bottom: calc(100% + 0.5rem);
-	transform-origin: bottom right;
 }
 
 .tag {
