@@ -50,5 +50,7 @@ export const en: Translation = {
 	[Key.aboutMe]: "About me",
 	[Key.adjacentPosts]: "Adjacent posts",
 	[Key.adjacentNotes]: "Adjacent notes",
-	[Key.licensedUnder]: "License",
+	[Key.licensedUnder]: "Licensed under",
+	[Key.licenseSuffix]: "",
+	[Key.updatedOn]: "Updated",
 };

@@ -50,6 +50,8 @@ enum I18nKey {
 	adjacentPosts = "adjacentPosts",
 	adjacentNotes = "adjacentNotes",
 	licensedUnder = "licensedUnder",
+	licenseSuffix = "licenseSuffix",
+	updatedOn = "updatedOn",
 }
 
 export default I18nKey;

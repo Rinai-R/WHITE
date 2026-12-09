@@ -50,5 +50,7 @@ export const zh_TW: Translation = {
 	[Key.aboutMe]: "關於我",
 	[Key.adjacentPosts]: "相鄰文章",
 	[Key.adjacentNotes]: "相鄰日記",
-	[Key.licensedUnder]: "授權協議",
+	[Key.licensedUnder]: "以",
+	[Key.licenseSuffix]: "協議授權",
+	[Key.updatedOn]: "更新於",
 };

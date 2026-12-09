@@ -7,6 +7,7 @@ import { musicPlayerConfig, navBarConfig, siteConfig } from "../config";
 import { LinkPresets } from "../constants/link-presets";
 import type { NavBarLink } from "../types/config";
 import { url } from "../utils/url-utils";
+import LanguageToggle from "./LanguageToggle.astro";
 import Search from "./Search.svelte";
 import ThemeToggle from "./ThemeToggle.astro";
 
@@ -54,6 +55,7 @@ const isCurrent = (link: NavBarLink) =>
 					</div>
 				</div>
 			)}
+			<LanguageToggle />
 			<ThemeToggle />
 			<div class="relative site-header__menu">
 				<button class="icon-btn" aria-label={i18n(I18nKey.menu)} data-i18n-key={I18nKey.menu} data-i18n-attr="aria-label" aria-expanded="false"
@@ -88,13 +90,18 @@ const isCurrent = (link: NavBarLink) =>
 		position: relative;
 		display: flex;
 		align-items: center;
-		gap: min(1.25rem, 20px);
+		gap: min(1.5rem, 24px);
 		min-height: 3.5rem;
 	}
 
 	/* Narrow screens: panels span the header instead of hanging off their button. */
 	/* Breakpoints in em so they move with the reader's font size. */
 	@media (max-width: 47.99em) {
+		/* Actions already sit at margin-left: auto; a smaller minimum gap keeps the title whole. */
+		.site-header__inner {
+			gap: min(0.5rem, 8px);
+		}
+
 		.site-header__actions :global(.relative) {
 			position: static;
 		}
@@ -121,7 +128,7 @@ const isCurrent = (link: NavBarLink) =>
 
 	.site-header__nav {
 		display: none;
-		gap: 0.875rem;
+		gap: 1.25rem;
 		font-size: 0.9375rem;
 		margin-left: auto;
 		white-space: nowrap;
@@ -132,7 +139,7 @@ const isCurrent = (link: NavBarLink) =>
 		align-items: center;
 		gap: 0.125rem;
 		margin-left: auto;
-		margin-right: -0.625rem;
+		margin-right: max(-0.625rem, -10px);
 		flex-shrink: 0;
 	}
 
@@ -145,6 +152,10 @@ const isCurrent = (link: NavBarLink) =>
 
 		.site-header__inner:not(.is-compact) .site-header__brand {
 			flex: 0 1 auto;
+		}
+
+		.site-header__inner:not(.is-compact) .site-header__actions {
+			margin-left: 0.5rem;
 		}
 
 		.site-header__inner:not(.is-compact) .site-header__menu {
