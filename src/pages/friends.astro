@@ -1,5 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import Markdown from "@components/misc/Markdown.astro";
 import friendsItems from "../_data/friends.json";
 import I18nKey from "../i18n/i18nKey";
@@ -13,6 +15,19 @@ if (!friendsPage) {
 }
 
 const { Content } = await render(friendsPage);
+
+// Local copies come from `pnpm fetch-avatars`; a friend added without running it keeps the remote icon.
+const friends = friendsItems.map((item) => {
+	const host = new URL(item.siteUrl).hostname;
+	const local = `/assets/friends/${host}.webp`;
+	return {
+		...item,
+		host,
+		avatar: existsSync(join(process.cwd(), "public", local))
+			? local
+			: item.siteIcon,
+	};
+});
 ---
 <Layout title={i18n(I18nKey.friends)} titleKey={I18nKey.friends} description={i18n(I18nKey.friends)}>
 	<div class="page">
@@ -20,13 +35,14 @@ const { Content } = await render(friendsPage);
 			<Content />
 		</Markdown>
 		<ul class="friends">
-			{friendsItems.map((item) => (
+			{friends.map((item) => (
 				<li>
 					<a href={item.siteUrl} target="_blank" rel="noopener noreferrer" class="friend">
-						<img src={item.siteIcon} alt="" class="friend__avatar" loading="lazy" decoding="async" width="44" height="44" />
+						<img src={item.avatar} alt="" class="friend__avatar" loading="lazy" decoding="async" width="48" height="48" />
 						<span class="friend__body">
 							<span class="friend__title">{item.siteTitle}</span>
-							{item.siteDesc && <span class="friend__desc">{item.siteDesc}</span>}
+							<span class="friend__desc">{item.siteDesc}</span>
+							<span class="friend__host">{item.host}</span>
 						</span>
 					</a>
 				</li>
@@ -39,60 +55,89 @@ const { Content } = await render(friendsPage);
 	.friends {
 		display: grid;
 		grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
-		gap: 0.5rem;
+		gap: 0.75rem;
 		margin-top: 2rem;
 	}
 
-	.friend {
+	.friends > li {
 		display: flex;
-		align-items: center;
-		gap: 0.875rem;
-		padding: 0.75rem;
-		margin: -0.0625rem;
+	}
+
+	/* Every card has the same structure and height: avatar pinned to the top-left,
+	   title on one line, description reserved at two lines, host on the last line. */
+	.friend {
+		flex: 1;
+		display: grid;
+		grid-template-columns: 3rem minmax(0, 1fr);
+		column-gap: 0.875rem;
+		align-items: start;
+		padding: 1rem;
+		border: 1px solid var(--border);
 		border-radius: var(--radius);
-		transition: background-color 150ms ease, transform 120ms var(--ease-out);
+		transition: border-color 150ms ease, background-color 150ms ease, transform 120ms var(--ease-out);
 	}
 
 	.friend:active {
-		transform: scale(0.97);
+		transform: scale(0.98);
 	}
 
 	@media (hover: hover) and (pointer: fine) {
 		.friend:hover {
 			background: var(--surface);
+			border-color: color-mix(in oklch, var(--accent) 40%, var(--border));
+		}
+
+		.friend:hover .friend__title {
+			color: var(--accent);
 		}
 	}
 
 	.friend__avatar {
-		flex-shrink: 0;
-		width: 2.75rem;
-		height: 2.75rem;
+		width: 3rem;
+		height: 3rem;
 		border-radius: 999px;
 		object-fit: cover;
 		background: var(--surface);
+		box-shadow: 0 0 0 1px var(--border);
 	}
 
 	.friend__body {
 		display: flex;
 		flex-direction: column;
+		gap: 0.25rem;
 		min-width: 0;
 	}
 
 	.friend__title {
 		font-weight: 600;
+		line-height: 1.5rem;
+		color: var(--fg);
 		overflow: hidden;
 		text-overflow: ellipsis;
 		white-space: nowrap;
+		transition: color 150ms ease;
 	}
 
 	.friend__desc {
+		--lh: 1.375rem;
 		font-size: 0.8125rem;
+		line-height: var(--lh);
+		min-height: calc(var(--lh) * 2);
 		color: var(--muted);
 		display: -webkit-box;
 		-webkit-line-clamp: 2;
 		-webkit-box-orient: vertical;
 		overflow: hidden;
 		overflow-wrap: anywhere;
+	}
+
+	.friend__host {
+		font-size: 0.75rem;
+		line-height: 1.25rem;
+		color: var(--faint);
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
 	}
 
 	@media (prefers-reduced-motion: reduce) {

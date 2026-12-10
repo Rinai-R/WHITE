@@ -12,6 +12,7 @@
 		"type-check": "tsc --noEmit --isolatedDeclarations",
 		"new-post": "node scripts/new-post.js",
 		"extract-covers": "node scripts/extract-music-covers.mjs",
+		"fetch-avatars": "node scripts/fetch-friend-avatars.mjs",
 		"format": "biome format --write ./src",
 		"lint": "biome check --write ./src",
 		"preinstall": "npx only-allow pnpm"
